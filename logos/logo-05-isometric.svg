@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="效率书 Logo 05：等距立体绿色书本与琥珀闪电">
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <g transform="translate(14 4)">
+    <!-- 顶面书页 -->
+    <polygon points="170,132 340,164 296,138 126,106" fill="#D6F0E2"/>
+    <!-- 书脊侧面 -->
+    <polygon points="170,132 126,106 126,338 170,364" fill="#0F5B3F"/>
+    <!-- 正面封面 -->
+    <polygon points="170,132 340,164 340,396 170,364" fill="#17875A"/>
+    <!-- 书页纹理 -->
+    <g fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9">
+      <path d="M155.3 123.3 L325.3 155.3"/>
+      <path d="M140.7 114.7 L310.7 146.7"/>
+    </g>
+    <!-- 结构分界线 -->
+    <g fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round">
+      <path d="M170 132 V364"/>
+      <path d="M170 132 L340 164"/>
+    </g>
+    <!-- 闪电（贴合封面透视） -->
+    <path d="M58 0 L12 88 H42 L34 156 L88 64 H56 Z" transform="matrix(0.85 0.16 0 1 170 132) translate(61 55) scale(0.78)" fill="#FFC53D"/>
+  </g>
+</svg>

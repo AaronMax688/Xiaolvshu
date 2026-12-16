@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="效率书 Logo 06：单线极简绿色书本与琥珀闪电">
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <!-- 单线封面 -->
+  <rect x="142" y="90" width="228" height="292" rx="30" fill="none" stroke="#149B5E" stroke-width="22"/>
+  <!-- 书脊暗示线 -->
+  <line x1="194" y1="114" x2="194" y2="358" stroke="#A7E3C4" stroke-width="10" stroke-linecap="round"/>
+  <!-- 闪电 -->
+  <path d="M58 0 L12 88 H42 L34 156 L88 64 H56 Z" transform="translate(219 178) scale(0.74)" fill="#FFC53D"/>
+  <!-- 书页底线 -->
+  <line x1="172" y1="420" x2="340" y2="420" stroke="#A7E3C4" stroke-width="16" stroke-linecap="round"/>
+</svg>

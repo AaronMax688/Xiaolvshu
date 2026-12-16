@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="效率书 Logo 07：堆叠的书与直立封面闪电">
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <!-- 底层横放的书 -->
+  <rect x="92" y="380" width="328" height="48" rx="14" fill="#0F5F40"/>
+  <rect x="388" y="389" width="14" height="30" rx="5" fill="#DDF3E7"/>
+  <!-- 中层横放的书 -->
+  <rect x="112" y="328" width="284" height="48" rx="14" fill="#1FA463"/>
+  <rect x="366" y="337" width="14" height="30" rx="5" fill="#EAF8F0"/>
+  <!-- 直立书：书页层 -->
+  <rect x="170" y="86" width="184" height="240" rx="18" fill="#A7E3C4"/>
+  <!-- 直立书：封面 -->
+  <rect x="158" y="98" width="184" height="240" rx="20" fill="#149A5C"/>
+  <!-- 书脊 -->
+  <path d="M182 98 H178 A20 20 0 0 0 158 118 V318 A20 20 0 0 0 178 338 H182 Z" fill="#0E7A4B"/>
+  <!-- 闪电 -->
+  <path d="M58 0 L12 88 H42 L34 156 L88 64 H56 Z" transform="translate(215 159) scale(0.76)" fill="#FFFFFF"/>
+</svg>

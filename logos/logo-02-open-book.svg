@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="效率书 Logo 02：展开的书与琥珀色闪电">
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <!-- 封底边缘 -->
+  <path d="M256 424 C 208 392 154 382 92 388 L92 402 C 154 396 208 406 256 436 C 304 406 358 396 420 402 L420 388 C 358 382 304 392 256 424 Z" fill="#0E6B46"/>
+  <!-- 左页 -->
+  <path d="M256 216 C 212 186 160 176 104 184 L104 388 C 160 380 212 390 256 420 Z" fill="#1B9C60"/>
+  <!-- 右页 -->
+  <path d="M256 216 C 300 186 352 176 408 184 L408 388 C 352 380 300 390 256 420 Z" fill="#27B06F"/>
+  <!-- 书页文字线 -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.32">
+    <path d="M126 232 C 168 224 204 230 236 246"/>
+    <path d="M126 270 C 168 262 204 268 236 284"/>
+    <path d="M126 308 C 168 300 204 306 236 322"/>
+    <path d="M126 346 C 168 338 204 344 236 360"/>
+    <path d="M386 232 C 344 224 308 230 276 246"/>
+    <path d="M386 270 C 344 262 308 268 276 284"/>
+    <path d="M386 308 C 344 300 308 306 276 322"/>
+    <path d="M386 346 C 344 338 308 344 276 360"/>
+  </g>
+  <!-- 书脊折痕 -->
+  <path d="M256 216 V420" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <!-- 闪电 -->
+  <path d="M58 0 L12 88 H42 L34 156 L88 64 H56 Z" transform="translate(208 56) scale(0.95)" fill="#FFC53D"/>
+</svg>

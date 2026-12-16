@@ -13,8 +13,4 @@ Xiaolvshu is a Personal Agent designed to improve users’ efficiency in accessi
 
 ## Brand assets
 
-Ten SVG logo concepts (white background, flat vector green book with a line-art robot) live in [`logos/`](./logos). Open [`logos/index.html`](./logos/index.html) to browse and download them; regenerate every file with:
-
-```bash
-python scripts/generate_logos.py
-```
+- [logos/logo-preview.html](./logos/logo-preview.html) — 10 flat vector logo concepts (green book + lightning bolt, white background, pure SVG)
