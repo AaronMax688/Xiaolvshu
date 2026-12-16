@@ -11,6 +11,13 @@
 - **全网检索**：围绕关注点从整个互联网抓取相关信息，而非局限于单一来源。
 - **瀑布流呈现**：将检索到的信息组织为瀑布流信息流，便于快速浏览与消费。
 
+## 开发文档
+
+- [CODESTRUCTURE.md](./CODESTRUCTURE.md) —— 代码结构、接口契约、任务与约定（协作入口，新 Agent 先读）
+- [待实现.md](./待实现.md) —— 任务看板（待做 / 已完成）
+- [服务端功能.md](./服务端功能.md) —— 服务端功能清单
+- [AGENTS.md](./AGENTS.md) —— 协作规则
+
 ## 许可证
 
 本项目采用 [Business Source License 1.1](./LICENSE)（BUSL 1.1）许可，版权归 Xiaolvshu 所有，详见 [LICENSE](./LICENSE) 文件。
