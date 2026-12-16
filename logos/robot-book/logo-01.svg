@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="效率书 Logo 01：展开绿书与机器人">
+  <title>Logo 01 - Open Book Bot</title>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <!-- 展开的书 -->
+  <path d="M256 300 C224 282 172 278 116 292 V392 C172 380 224 382 256 400 Z" fill="#16A34A"/>
+  <path d="M256 300 C288 282 340 278 396 292 V392 C340 380 288 382 256 400 Z" fill="#16A34A"/>
+  <line x1="256" y1="300" x2="256" y2="400" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M152 328 L214 320 M152 356 L214 348" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M298 320 L360 328 M298 348 L360 356" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <!-- 机器人头部（简笔线条） -->
+  <circle cx="256" cy="140" r="11" fill="#16A34A"/>
+  <line x1="256" y1="186" x2="256" y2="150" stroke="#14532D" stroke-width="12" stroke-linecap="round"/>
+  <rect x="182" y="214" width="14" height="34" rx="7" fill="#14532D"/>
+  <rect x="316" y="214" width="14" height="34" rx="7" fill="#14532D"/>
+  <rect x="196" y="186" width="120" height="94" rx="26" fill="#FFFFFF" stroke="#14532D" stroke-width="12"/>
+  <circle cx="229" cy="229" r="9" fill="#14532D"/>
+  <circle cx="283" cy="229" r="9" fill="#14532D"/>
+  <path d="M240 254 Q256 265 272 254" stroke="#14532D" stroke-width="8" stroke-linecap="round" fill="none"/>
+</svg>

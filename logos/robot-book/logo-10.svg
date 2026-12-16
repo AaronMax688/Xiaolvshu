@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="效率书 Logo 10：机器人抱书">
+  <title>Logo 10 - Robot Hug</title>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <!-- 肩部轮廓 -->
+  <path d="M212 288 C212 254 230 238 256 238 C282 238 300 254 300 288" stroke="#14532D" stroke-width="11" stroke-linecap="round" fill="none"/>
+  <!-- 绿色书本 -->
+  <rect x="212" y="284" width="88" height="120" rx="14" fill="#14532D"/>
+  <path d="M230 284 H286 Q300 284 300 298 V390 Q300 404 286 404 H230 Z" fill="#16A34A"/>
+  <path d="M246 328 H282 M246 352 H270" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <!-- 手臂与手 -->
+  <path d="M212 282 C202 306 202 328 208 342" stroke="#14532D" stroke-width="11" stroke-linecap="round" fill="none"/>
+  <path d="M300 282 C310 306 310 328 304 342" stroke="#14532D" stroke-width="11" stroke-linecap="round" fill="none"/>
+  <circle cx="208" cy="344" r="10" fill="#14532D"/>
+  <circle cx="304" cy="344" r="10" fill="#14532D"/>
+  <!-- 机器人头部 -->
+  <circle cx="256" cy="118" r="9" fill="#16A34A"/>
+  <line x1="256" y1="152" x2="256" y2="126" stroke="#14532D" stroke-width="11" stroke-linecap="round"/>
+  <rect x="196" y="178" width="14" height="26" rx="6" fill="#14532D"/>
+  <rect x="302" y="178" width="14" height="26" rx="6" fill="#14532D"/>
+  <rect x="210" y="152" width="92" height="76" rx="22" fill="#FFFFFF" stroke="#14532D" stroke-width="11"/>
+  <circle cx="236" cy="186" r="7" fill="#14532D"/>
+  <circle cx="276" cy="186" r="7" fill="#14532D"/>
+  <path d="M244 204 Q256 212 268 204" stroke="#14532D" stroke-width="8" stroke-linecap="round" fill="none"/>
+</svg>

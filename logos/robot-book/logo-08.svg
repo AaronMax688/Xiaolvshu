@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="效率书 Logo 08：圆环徽章">
+  <title>Logo 08 - Ring Badge</title>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <circle cx="256" cy="256" r="212" fill="#FFFFFF" stroke="#15803D" stroke-width="14"/>
+  <g transform="translate(256 256) scale(1.08) translate(-256 -256)">
+    <!-- 机器人 -->
+    <circle cx="256" cy="138" r="9" fill="#15803D"/>
+    <line x1="256" y1="176" x2="256" y2="148" stroke="#14532D" stroke-width="11" stroke-linecap="round"/>
+    <rect x="184" y="206" width="14" height="28" rx="7" fill="#14532D"/>
+    <rect x="314" y="206" width="14" height="28" rx="7" fill="#14532D"/>
+    <rect x="198" y="176" width="116" height="88" rx="24" fill="none" stroke="#14532D" stroke-width="11"/>
+    <circle cx="230" cy="222" r="8" fill="#14532D"/>
+    <circle cx="282" cy="222" r="8" fill="#14532D"/>
+    <path d="M242 240 Q256 251 270 240" stroke="#14532D" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <!-- 绿色书本 -->
+    <path d="M256 302 C226 287 180 283 132 296 V376 C180 365 226 367 256 384 Z" fill="#16A34A"/>
+    <path d="M256 302 C286 287 332 283 380 296 V376 C332 365 286 367 256 384 Z" fill="#16A34A"/>
+    <line x1="256" y1="302" x2="256" y2="384" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+    <path d="M164 320 L214 314 M164 344 L214 338" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <path d="M298 314 L348 320 M298 338 L348 344" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

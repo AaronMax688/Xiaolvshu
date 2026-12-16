@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="效率书 Logo 07：负空间圆角方块">
+  <title>Logo 07 - Negative Space</title>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <rect x="76" y="76" width="360" height="360" rx="78" fill="#16A34A"/>
+  <!-- 白色负形机器人 -->
+  <circle cx="256" cy="132" r="10" fill="#FFFFFF"/>
+  <line x1="256" y1="170" x2="256" y2="142" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+  <rect x="184" y="196" width="14" height="32" rx="7" fill="#FFFFFF"/>
+  <rect x="314" y="196" width="14" height="32" rx="7" fill="#FFFFFF"/>
+  <rect x="198" y="170" width="116" height="88" rx="26" fill="#FFFFFF"/>
+  <circle cx="230" cy="216" r="10" fill="#16A34A"/>
+  <circle cx="282" cy="216" r="10" fill="#16A34A"/>
+  <path d="M240 236 Q256 248 272 236" stroke="#16A34A" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <!-- 白色负形书本 -->
+  <path d="M256 290 C224 274 172 270 116 284 V380 C172 368 224 370 256 388 Z" fill="#FFFFFF"/>
+  <path d="M256 290 C288 274 340 270 396 284 V380 C340 368 288 370 256 388 Z" fill="#FFFFFF"/>
+  <line x1="256" y1="290" x2="256" y2="388" stroke="#16A34A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M152 316 L214 309 M152 342 L214 336" stroke="#16A34A" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M298 309 L360 316 M298 336 L360 342" stroke="#16A34A" stroke-width="8" stroke-linecap="round" fill="none"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="效率书 Logo 06：三层叠书与机器人">
+  <title>Logo 06 - Book Stack</title>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <!-- 书堆 -->
+  <rect x="140" y="254" width="232" height="46" rx="14" fill="#16A34A"/>
+  <rect x="346" y="260" width="14" height="34" rx="7" fill="#DCFCE7"/>
+  <rect x="122" y="308" width="268" height="46" rx="14" fill="#15803D"/>
+  <rect x="364" y="314" width="14" height="34" rx="7" fill="#DCFCE7"/>
+  <rect x="104" y="362" width="304" height="46" rx="14" fill="#14532D"/>
+  <rect x="382" y="368" width="14" height="34" rx="7" fill="#DCFCE7"/>
+  <!-- 机器人 -->
+  <circle cx="256" cy="112" r="9" fill="#16A34A"/>
+  <line x1="256" y1="150" x2="256" y2="122" stroke="#14532D" stroke-width="11" stroke-linecap="round"/>
+  <rect x="186" y="176" width="12" height="26" rx="6" fill="#14532D"/>
+  <rect x="314" y="176" width="12" height="26" rx="6" fill="#14532D"/>
+  <rect x="200" y="150" width="112" height="84" rx="22" fill="#FFFFFF" stroke="#14532D" stroke-width="11"/>
+  <circle cx="230" cy="192" r="8" fill="#14532D"/>
+  <circle cx="282" cy="192" r="8" fill="#14532D"/>
+  <path d="M242 210 Q256 221 270 210" stroke="#14532D" stroke-width="8" stroke-linecap="round" fill="none"/>
+</svg>

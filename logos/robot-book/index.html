@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>效率书 Logo 提案 · 十款绿色书本 + 机器人</title>
+<style>
+  :root {
+    --ink: #14532D;
+    --green: #16A34A;
+    --deep: #15803D;
+    --line: #E5E7EB;
+    --muted: #6B7280;
+    --bg: #F6F7F6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 32px 56px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+  header { max-width: 1340px; margin: 0 auto 28px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: .02em; }
+  header p { margin: 0; color: var(--muted); font-size: 13px; }
+  .grid {
+    max-width: 1340px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px;
+  }
+  @media (max-width: 1180px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px)  { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } body { padding: 24px 16px; } }
+  .card {
+    margin: 0; background: #FFFFFF; border: 1px solid var(--line);
+    border-radius: 18px; padding: 18px 18px 14px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .art { width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; border-radius: 12px; overflow: hidden; }
+  .logo { width: 100%; height: 100%; display: block; }
+  figcaption { display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: 8px; row-gap: 2px; align-items: center; }
+  .num { grid-row: 1 / 3; font-size: 13px; font-weight: 700; color: #FFFFFF; background: var(--green); width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; }
+  .zh { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .en { grid-column: 2; font-size: 11px; color: var(--muted); }
+  .dl { grid-row: 1 / 3; grid-column: 3; font-size: 11px; color: var(--deep); text-decoration: none; border: 1px solid #BBF7D0; background: #F0FDF4; padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+  .dl:hover { background: #DCFCE7; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>效率书 Logo 提案 · 绿色书本 × 机器人简笔</h1>
+    <p>10 款纯 SVG 矢量方案 · 512×512 · 白底 · 无外链依赖</p>
+  </header>
+  <main class="grid">
+      <figure class="card">
+        <div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="logo" role="img" aria-label="效率书 Logo 01：展开绿书与机器人">
+  <title>Logo 01 - Open Book Bot</title>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <!-- 展开的书 -->
+  <path d="M256 300 C224 282 172 278 116 292 V392 C172 380 224 382 256 400 Z" fill="#16A34A"/>
+  <path d="M256 300 C288 282 340 278 396 292 V392 C340 380 288 382 256 400 Z" fill="#16A34A"/>
+  <line x1="256" y1="300" x2="256" y2="400" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M152 328 L214 320 M152 356 L214 348" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M298 320 L360 328 M298 348 L360 356" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <!-- 机器人头部（简笔线条） -->
+  <circle cx="256" cy="140" r="11" fill="#16A34A"/>
+  <line x1="256" y1="186" x2="256" y2="150" stroke="#14532D" stroke-width="12" stroke-linecap="round"/>
+  <rect x="182" y="214" width="14" height="34" rx="7" fill="#14532D"/>
+  <rect x="316" y="214" width="14" height="34" rx="7" fill="#14532D"/>
+  <rect x="196" y="186" width="120" height="94" rx="26" fill="#FFFFFF" stroke="#14532D" stroke-width="12"/>
+  <circle cx="229" cy="229" r="9" fill="#14532D"/>
+  <circle cx="283" cy="229" r="9" fill="#14532D"/>
+  <path d="M240 254 Q256 265 272 254" stroke="#14532D" stroke-width="8" stroke-linecap="round" fill="none"/>
+</svg></div>
+        <figcaption><span class="num">01</span><span class="zh">展开书 + 探出的机器人</span><span class="en">Open Book Bot · 经典平面</span><a class="dl" href="logo-01.svg" download>下载 SVG</a></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="logo" role="img" aria-label="效率书 Logo 02：绿色圆形徽章">
+  <title>Logo 02 - Circle Badge</title>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <circle cx="256" cy="256" r="206" fill="#16A34A"/>
+  <circle cx="256" cy="256" r="184" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-opacity="0.45"/>
+  <!-- 白色线条机器人 -->
+  <circle cx="256" cy="132" r="10" fill="#FFFFFF"/>
+  <line x1="256" y1="170" x2="256" y2="142" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+  <rect x="184" y="196" width="14" height="30" rx="7" fill="#FFFFFF"/>
+  <rect x="314" y="196" width="14" height="30" rx="7" fill="#FFFFFF"/>
+  <rect x="198" y="170" width="116" height="88" rx="24" fill="none" stroke="#FFFFFF" stroke-width="12"/>
+  <circle cx="230" cy="216" r="8" fill="#FFFFFF"/>
+  <circle cx="282" cy="216" r="8" fill="#FFFFFF"/>
+  <path d="M242 234 Q256 245 270 234" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <!-- 白色展开书 -->
+  <path d="M256 288 C224 272 172 268 118 282 V378 C172 366 224 368 256 386 Z" fill="#FFFFFF"/>
+  <path d="M256 288 C288 272 340 268 394 282 V378 C340 366 288 368 256 386 Z" fill="#FFFFFF"/>
+  <line x1="256" y1="288" x2="256" y2="386" stroke="#16A34A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M152 316 L214 308 M152 344 L214 336" stroke="#16A34A" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M298 308 L360 316 M298 336 L360 344" stroke="#16A34A" stroke-width="8" stroke-linecap="round" fill="none"/>
+</svg></div>
+        <figcaption><span class="num">02</span><span class="zh">绿色圆形徽章</span><span class="en">Circle Badge · 反白线条</span><a class="dl" href="logo-02.svg" download>下载 SVG</a></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="logo" role="img" aria-label="效率书 Logo 03：竖版封面书与机器人">
+  <title>Logo 03 - Cover Book</title>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <!-- 书页边 -->
+  <rect x="354" y="94" width="30" height="324" rx="12" fill="#DCFCE7"/>
+  <!-- 书脊与封底 -->
+  <rect x="146" y="76" width="220" height="360" rx="28" fill="#14532D"/>
+  <!-- 封面 -->
+  <path d="M182 76 H336 Q364 76 364 104 V408 Q364 436 336 436 H182 Z" fill="#16A34A"/>
+  <!-- 封面机器人（白色线条） -->
+  <circle cx="273" cy="140" r="9" fill="#FFFFFF"/>
+  <line x1="273" y1="178" x2="273" y2="150" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+  <rect x="203" y="204" width="12" height="28" rx="6" fill="#FFFFFF"/>
+  <rect x="331" y="204" width="12" height="28" rx="6" fill="#FFFFFF"/>
+  <rect x="217" y="178" width="112" height="86" rx="22" fill="none" stroke="#FFFFFF" stroke-width="11"/>
+  <circle cx="247" cy="220" r="7" fill="#FFFFFF"/>
+  <circle cx="299" cy="220" r="7" fill="#FFFFFF"/>
+  <path d="M259 238 Q273 248 287 238" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M238 326 H308 M238 356 H286" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none"/>
+</svg></div>
+        <figcaption><span class="num">03</span><span class="zh">竖版封面书</span><span class="en">Cover Book · 封面图形</span><a class="dl" href="logo-03.svg" download>下载 SVG</a></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="logo" role="img" aria-label="效率书 Logo 04：单线描边风格">
+  <title>Logo 04 - Monoline</title>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <g fill="none" stroke="#15803D" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 机器人 -->
+    <circle cx="256" cy="127" r="11"/>
+    <line x1="256" y1="166" x2="256" y2="138"/>
+    <rect x="184" y="196" width="14" height="28" rx="7"/>
+    <rect x="314" y="196" width="14" height="28" rx="7"/>
+    <rect x="198" y="166" width="116" height="88" rx="24"/>
+    <path d="M242 230 Q256 242 270 230" stroke-width="11"/>
+    <!-- 展开书 -->
+    <path d="M256 282 C222 264 176 260 128 274 V382 C176 370 222 372 256 390 C290 372 336 370 384 382 V274 C336 260 290 264 256 282 Z"/>
+    <line x1="256" y1="282" x2="256" y2="390"/>
+    <path d="M160 306 L206 299 M160 334 L206 327" stroke-width="10"/>
+    <path d="M306 299 L352 306 M306 327 L352 334" stroke-width="10"/>
+  </g>
+  <circle cx="230" cy="212" r="9" fill="#15803D"/>
+  <circle cx="282" cy="212" r="9" fill="#15803D"/>
+</svg></div>
+        <figcaption><span class="num">04</span><span class="zh">单线描边</span><span class="en">Monoline · 纯线条</span><a class="dl" href="logo-04.svg" download>下载 SVG</a></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="logo" role="img" aria-label="效率书 Logo 05：六边形徽章">
+  <title>Logo 05 - Hexagon Badge</title>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <polygon points="256,46 438,151 438,361 256,466 74,361 74,151" fill="#FFFFFF" stroke="#15803D" stroke-width="16" stroke-linejoin="round"/>
+  <!-- 机器人 -->
+  <circle cx="256" cy="138" r="9" fill="#16A34A"/>
+  <line x1="256" y1="176" x2="256" y2="148" stroke="#14532D" stroke-width="11" stroke-linecap="round"/>
+  <rect x="186" y="202" width="12" height="26" rx="6" fill="#14532D"/>
+  <rect x="314" y="202" width="12" height="26" rx="6" fill="#14532D"/>
+  <rect x="200" y="176" width="112" height="84" rx="22" fill="none" stroke="#14532D" stroke-width="11"/>
+  <circle cx="230" cy="218" r="8" fill="#14532D"/>
+  <circle cx="282" cy="218" r="8" fill="#14532D"/>
+  <path d="M242 236 Q256 247 270 236" stroke="#14532D" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <!-- 绿色书本 -->
+  <path d="M256 294 C224 278 174 274 128 286 V370 C174 360 224 362 256 380 Z" fill="#16A34A"/>
+  <path d="M256 294 C288 278 338 274 384 286 V370 C338 360 288 362 256 380 Z" fill="#16A34A"/>
+  <line x1="256" y1="294" x2="256" y2="380" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <path d="M158 312 L212 305 M158 338 L212 331" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M300 305 L354 312 M300 331 L354 338" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none"/>
+</svg></div>
+        <figcaption><span class="num">05</span><span class="zh">六边形徽章</span><span class="en">Hexagon Badge · 描边徽章</span><a class="dl" href="logo-05.svg" download>下载 SVG</a></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="logo" role="img" aria-label="效率书 Logo 06：三层叠书与机器人">
+  <title>Logo 06 - Book Stack</title>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <!-- 书堆 -->
+  <rect x="140" y="254" width="232" height="46" rx="14" fill="#16A34A"/>
+  <rect x="346" y="260" width="14" height="34" rx="7" fill="#DCFCE7"/>
+  <rect x="122" y="308" width="268" height="46" rx="14" fill="#15803D"/>
+  <rect x="364" y="314" width="14" height="34" rx="7" fill="#DCFCE7"/>
+  <rect x="104" y="362" width="304" height="46" rx="14" fill="#14532D"/>
+  <rect x="382" y="368" width="14" height="34" rx="7" fill="#DCFCE7"/>
+  <!-- 机器人 -->
+  <circle cx="256" cy="112" r="9" fill="#16A34A"/>
+  <line x1="256" y1="150" x2="256" y2="122" stroke="#14532D" stroke-width="11" stroke-linecap="round"/>
+  <rect x="186" y="176" width="12" height="26" rx="6" fill="#14532D"/>
+  <rect x="314" y="176" width="12" height="26" rx="6" fill="#14532D"/>
+  <rect x="200" y="150" width="112" height="84" rx="22" fill="#FFFFFF" stroke="#14532D" stroke-width="11"/>
+  <circle cx="230" cy="192" r="8" fill="#14532D"/>
+  <circle cx="282" cy="192" r="8" fill="#14532D"/>
+  <path d="M242 210 Q256 221 270 210" stroke="#14532D" stroke-width="8" stroke-linecap="round" fill="none"/>
+</svg></div>
+        <figcaption><span class="num">06</span><span class="zh">三层叠书</span><span class="en">Book Stack · 书堆</span><a class="dl" href="logo-06.svg" download>下载 SVG</a></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="logo" role="img" aria-label="效率书 Logo 07：负空间圆角方块">
+  <title>Logo 07 - Negative Space</title>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <rect x="76" y="76" width="360" height="360" rx="78" fill="#16A34A"/>
+  <!-- 白色负形机器人 -->
+  <circle cx="256" cy="132" r="10" fill="#FFFFFF"/>
+  <line x1="256" y1="170" x2="256" y2="142" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+  <rect x="184" y="196" width="14" height="32" rx="7" fill="#FFFFFF"/>
+  <rect x="314" y="196" width="14" height="32" rx="7" fill="#FFFFFF"/>
+  <rect x="198" y="170" width="116" height="88" rx="26" fill="#FFFFFF"/>
+  <circle cx="230" cy="216" r="10" fill="#16A34A"/>
+  <circle cx="282" cy="216" r="10" fill="#16A34A"/>
+  <path d="M240 236 Q256 248 272 236" stroke="#16A34A" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <!-- 白色负形书本 -->
+  <path d="M256 290 C224 274 172 270 116 284 V380 C172 368 224 370 256 388 Z" fill="#FFFFFF"/>
+  <path d="M256 290 C288 274 340 270 396 284 V380 C340 368 288 370 256 388 Z" fill="#FFFFFF"/>
+  <line x1="256" y1="290" x2="256" y2="388" stroke="#16A34A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M152 316 L214 309 M152 342 L214 336" stroke="#16A34A" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M298 309 L360 316 M298 336 L360 342" stroke="#16A34A" stroke-width="8" stroke-linecap="round" fill="none"/>
+</svg></div>
+        <figcaption><span class="num">07</span><span class="zh">负空间圆角方块</span><span class="en">Negative Space · 图标化</span><a class="dl" href="logo-07.svg" download>下载 SVG</a></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="logo" role="img" aria-label="效率书 Logo 08：圆环徽章">
+  <title>Logo 08 - Ring Badge</title>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <circle cx="256" cy="256" r="212" fill="#FFFFFF" stroke="#15803D" stroke-width="14"/>
+  <g transform="translate(256 256) scale(1.08) translate(-256 -256)">
+    <!-- 机器人 -->
+    <circle cx="256" cy="138" r="9" fill="#15803D"/>
+    <line x1="256" y1="176" x2="256" y2="148" stroke="#14532D" stroke-width="11" stroke-linecap="round"/>
+    <rect x="184" y="206" width="14" height="28" rx="7" fill="#14532D"/>
+    <rect x="314" y="206" width="14" height="28" rx="7" fill="#14532D"/>
+    <rect x="198" y="176" width="116" height="88" rx="24" fill="none" stroke="#14532D" stroke-width="11"/>
+    <circle cx="230" cy="222" r="8" fill="#14532D"/>
+    <circle cx="282" cy="222" r="8" fill="#14532D"/>
+    <path d="M242 240 Q256 251 270 240" stroke="#14532D" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <!-- 绿色书本 -->
+    <path d="M256 302 C226 287 180 283 132 296 V376 C180 365 226 367 256 384 Z" fill="#16A34A"/>
+    <path d="M256 302 C286 287 332 283 380 296 V376 C332 365 286 367 256 384 Z" fill="#16A34A"/>
+    <line x1="256" y1="302" x2="256" y2="384" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+    <path d="M164 320 L214 314 M164 344 L214 338" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <path d="M298 314 L348 320 M298 338 L348 344" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none"/>
+  </g>
+</svg></div>
+        <figcaption><span class="num">08</span><span class="zh">圆环徽章</span><span class="en">Ring Badge · 细环</span><a class="dl" href="logo-08.svg" download>下载 SVG</a></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="logo" role="img" aria-label="效率书 Logo 09：折纸几何书">
+  <title>Logo 09 - Origami Book</title>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <!-- 几何折纸书 -->
+  <polygon points="256,290 256,386 128,358 128,264" fill="#15803D"/>
+  <polygon points="256,290 256,386 384,358 384,264" fill="#16A34A"/>
+  <line x1="256" y1="290" x2="256" y2="386" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M158 316 L214 327 M158 342 L214 353" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M354 316 L298 327 M354 342 L298 353" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <!-- 机器人 -->
+  <circle cx="256" cy="144" r="9" fill="#16A34A"/>
+  <line x1="256" y1="182" x2="256" y2="154" stroke="#14532D" stroke-width="11" stroke-linecap="round"/>
+  <rect x="186" y="211" width="12" height="26" rx="6" fill="#14532D"/>
+  <rect x="314" y="211" width="12" height="26" rx="6" fill="#14532D"/>
+  <rect x="200" y="182" width="112" height="84" rx="22" fill="none" stroke="#14532D" stroke-width="11"/>
+  <circle cx="230" cy="224" r="8" fill="#14532D"/>
+  <circle cx="282" cy="224" r="8" fill="#14532D"/>
+  <path d="M242 242 Q256 253 270 242" stroke="#14532D" stroke-width="8" stroke-linecap="round" fill="none"/>
+</svg></div>
+        <figcaption><span class="num">09</span><span class="zh">折纸几何书</span><span class="en">Origami Book · 几何切线</span><a class="dl" href="logo-09.svg" download>下载 SVG</a></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="logo" role="img" aria-label="效率书 Logo 10：机器人抱书">
+  <title>Logo 10 - Robot Hug</title>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <!-- 肩部轮廓 -->
+  <path d="M212 288 C212 254 230 238 256 238 C282 238 300 254 300 288" stroke="#14532D" stroke-width="11" stroke-linecap="round" fill="none"/>
+  <!-- 绿色书本 -->
+  <rect x="212" y="284" width="88" height="120" rx="14" fill="#14532D"/>
+  <path d="M230 284 H286 Q300 284 300 298 V390 Q300 404 286 404 H230 Z" fill="#16A34A"/>
+  <path d="M246 328 H282 M246 352 H270" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <!-- 手臂与手 -->
+  <path d="M212 282 C202 306 202 328 208 342" stroke="#14532D" stroke-width="11" stroke-linecap="round" fill="none"/>
+  <path d="M300 282 C310 306 310 328 304 342" stroke="#14532D" stroke-width="11" stroke-linecap="round" fill="none"/>
+  <circle cx="208" cy="344" r="10" fill="#14532D"/>
+  <circle cx="304" cy="344" r="10" fill="#14532D"/>
+  <!-- 机器人头部 -->
+  <circle cx="256" cy="118" r="9" fill="#16A34A"/>
+  <line x1="256" y1="152" x2="256" y2="126" stroke="#14532D" stroke-width="11" stroke-linecap="round"/>
+  <rect x="196" y="178" width="14" height="26" rx="6" fill="#14532D"/>
+  <rect x="302" y="178" width="14" height="26" rx="6" fill="#14532D"/>
+  <rect x="210" y="152" width="92" height="76" rx="22" fill="#FFFFFF" stroke="#14532D" stroke-width="11"/>
+  <circle cx="236" cy="186" r="7" fill="#14532D"/>
+  <circle cx="276" cy="186" r="7" fill="#14532D"/>
+  <path d="M244 204 Q256 212 268 204" stroke="#14532D" stroke-width="8" stroke-linecap="round" fill="none"/>
+</svg></div>
+        <figcaption><span class="num">10</span><span class="zh">机器人抱书</span><span class="en">Robot Hug · 场景化</span><a class="dl" href="logo-10.svg" download>下载 SVG</a></figcaption>
+      </figure>
+  </main>
+</body>
+</html>
