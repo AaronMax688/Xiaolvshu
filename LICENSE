@@ -1,0 +1,162 @@
+Xiaolvshu · 效率书
+Business Source License 1.1
+
+Copyright (c) 2026 Xiaolvshu. All rights reserved.
+
+English text is operative. 英文为正式文本；中文译文仅供参考，如有不一致，请以英文为准。
+
+
+1 · ENGLISH (OPERATIVE TEXT)
+────────────────────────────────────────────────────────────────────────
+
+Business Source License 1.1
+
+Parameters
+
+Licensor: The Xiaolvshu Project Owner（效率书项目作者）
+
+Licensed Work: Xiaolvshu（效率书）software, including its source code, documentation and related files, version 1.0 and later versions (the "Licensed Work").
+
+Additional Use Grant: Subject to the terms of this License, the Licensor grants an additional permission to make the following production use without purchasing a separate commercial license:
+
+    (1) personal, non-profit, educational and research use for non-commercial purposes;
+
+    (2) internal deployment, operation and modification of the Licensed Work within any organization, regardless of its size, for that organization's own business purposes, including use as a backend for applications, internal knowledge bases or internal tools that the organization runs for itself; and
+
+    (3) redistribution of the Licensed Work or modified versions solely for non-commercial purposes and under this same License.
+
+All other production uses are not granted and require a commercial license from the Licensor, including without limitation:
+
+    (a) offering or operating the Licensed Work or any derivative work to or for the benefit of parties outside your organization, such as a hosted, managed, software-as-a-service, multi-tenant or outsourced-operation offering, whether or not a fee is charged; and
+
+    (b) selling, reselling, renting, licensing for a fee, or embedding the Licensed Work or any derivative work, in whole or in part, in any product, application, plugin, extension or device provided to others.
+
+Change Date: December 17, 2030 for version 1.0; for each later version, the fourth anniversary of the date that version is first publicly available.
+
+Change License: Apache License, Version 2.0
+
+Notice
+
+The Business Source License (this document, or the "License") is not an Open Source license. However, the Licensed Work will eventually be made available under an Open Source License, as stated in this License.
+
+License text copyright (c) 2017 MariaDB Corporation Ab, All Rights Reserved. "Business Source License" is a trademark of MariaDB Corporation Ab.
+
+────────────────────────────────────────────────────────────────────────
+
+Business Source License 1.1
+
+Terms
+
+The Licensor hereby grants you the right to copy, modify, create derivative works, redistribute, and make non-production use of the Licensed Work. The Licensor may make an Additional Use Grant, above, permitting limited production use.
+
+Effective on the Change Date, or the fourth anniversary of the first publicly available distribution of a specific version of the Licensed Work under this License, whichever comes first, the Licensor hereby grants you rights under the terms of the Change License, and the rights granted in the paragraph above terminate.
+
+If your use of the Licensed Work does not comply with the requirements currently in effect as described in this License, you must purchase a commercial license from the Licensor, its affiliated entities, or authorized resellers, or you must refrain from using the Licensed Work.
+
+All copies of the original and modified Licensed Work, and derivative works of the Licensed Work, are subject to this License. This License applies separately for each version of the Licensed Work and the Change Date may vary for each version of the Licensed Work released by Licensor.
+
+You must conspicuously display this License on each original or modified copy of the Licensed Work. If you receive the Licensed Work in original or modified form from a third party, the terms and conditions set forth in this License apply to your use of that work.
+
+Any use of the Licensed Work in violation of this License will automatically terminate your rights under this License for the current and all other versions of the Licensed Work.
+
+This License does not grant you any right in any trademark or logo of Licensor or its affiliates (provided that you may use a trademark or logo of Licensor as expressly required by this License).
+
+TO THE EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSED WORK IS PROVIDED ON AN "AS IS" BASIS. LICENSOR HEREBY DISCLAIMS ALL WARRANTIES AND CONDITIONS, EXPRESS OR IMPLIED, INCLUDING (WITHOUT LIMITATION) WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND TITLE.
+
+MariaDB hereby grants you permission to use this License's text to license your works, and to refer to it using the trademark "Business Source License", as long as you comply with the Covenants of Licensor below.
+
+Covenants of Licensor
+
+In consideration of the right to use this License's text and the "Business Source License" name and trademark, Licensor covenants to MariaDB, and to all other recipients of the licensed work to be provided by Licensor:
+
+1. To specify as the Change License the GPL Version 2.0 or any later version, or a license that is compatible with GPL Version 2.0 or a later version, where "compatible" means that software provided under the Change License can be included in a program with software provided under GPL Version 2.0 or a later version. Licensor may specify additional Change Licenses without limitation.
+
+2. To either: (a) specify an additional grant of rights to use that does not impose any additional restriction on the right granted in this License, as the Additional Use Grant; or (b) insert the text "None".
+
+3. To specify a Change Date.
+
+4. Not to modify this License in any other way.
+
+Notice
+
+The Business Source License (this document, or the "License") is not an Open Source license. However, the Licensed Work will eventually be made available under an Open Source License, as stated in this License.
+
+© 2017 MariaDB Corporation Ab, All Rights Reserved. "Business Source License" is a trademark of MariaDB Corporation Ab.
+
+
+2 · 中文译文（仅供参考，如有不一致以英文为准）
+────────────────────────────────────────────────────────────────────────
+
+Business Source License 1.1 · 参数
+
+许可方：The Xiaolvshu Project Owner（效率书项目作者）
+
+被许可作品：Xiaolvshu（效率书）软件，包括其源代码、文档及相关文件，1.0 版及后续版本（简称“本作品”）。
+
+额外使用授权：在遵守本许可证条款的前提下，许可方额外允许以下生产性使用，无需另行购买商业许可证：
+
+    (1) 为个人、非营利、教育及科研目的进行的非商业使用；
+
+    (2) 在任何组织（不限规模）内部部署、运行和修改本作品，用于该组织自身的业务，包括作为该组织为自身运行的应用、内部知识库或内部工具的后端；
+
+    (3) 仅出于非商业目的、且继续按本许可证授权，分发本作品或修改版本。
+
+其余生产性使用均未获授权，须向许可方取得商业许可证，包括但不限于：
+
+    (a) 将本作品或其衍生作品用于向您组织以外的主体提供或为其服务，例如托管、SaaS、多租户或代运维服务，无论是否收费；
+
+    (b) 销售、转售、出租、收费许可或转售本作品或其衍生作品，或将其整体或部分嵌入您向他人提供的产品、应用、插件、扩展或设备中。
+
+变更日期：1.0 版为 2030 年 12 月 17 日；其后每个版本为该版本首次公开发布之日满四周年。
+
+变更许可证：Apache License, Version 2.0
+
+说明
+
+Business Source License（本文件，即“本许可证”）不是开源许可证。但如本许可证所述，本作品最终将按开源许可证提供。
+
+许可证文本版权 (c) 2017 MariaDB Corporation Ab，保留所有权利。“Business Source License”是 MariaDB Corporation Ab 的商标。
+
+────────────────────────────────────────────────────────────────────────
+
+Business Source License 1.1 · 条款
+
+1. 许可方特此授予您复制、修改、创作衍生作品、再分发，以及对本作品进行非生产性使用的权利。许可方可通过上方的“额外使用授权”允许有限的生产性使用。
+
+2. 自变更日期，或某特定版本首次依本许可证公开发布之日起满四周年（以先到者为准）起，许可方特此按“变更许可证”的条款授予您权利，且第 1 条所授予的权利随即终止。
+
+3. 如果您的使用不符合本许可证当时有效的要求，您必须向许可方、其关联实体或授权经销商购买商业许可证，否则必须停止使用本作品。
+
+4. 本作品的原件、修改件及其衍生作品的所有副本均受本许可证约束。本许可证按每个版本分别适用，各版本的变更日期可以不同。
+
+5. 您必须在每一份本作品原件或修改件副本上显著展示本许可证。如您从第三方取得本作品的原件或修改形式，本许可证所列条款与条件同样适用于您对该作品的使用。
+
+6. 任何违反本许可证使用本作品的行为，将自动终止您在本作品当前版本及其他所有版本下依本许可证享有的权利。
+
+7. 本许可证不授予您对许可方或其关联方的任何商标或标识的任何权利（但为遵守本许可证明确要求而使用许可方商标或标识的除外）。
+
+8. 在适用法律允许的最大范围内，本作品按“现状”提供，许可方在此明确否认所有明示或默示的保证与条件，包括但不限于对适销性、特定用途适用性及不侵权的保证。
+
+MariaDB 特此授予您使用本许可证文本许可您的作品，并以遵守下列许可方承诺为条件，使用“Business Source License”商标指称该许可的权利。
+
+许可方承诺
+
+作为使用本许可证文本以及“Business Source License”名称和商标的对价，许可方向 MariaDB 及本作品的所有其他受领人承诺：
+
+1. 指定 GPL 第 2.0 版或其任何后续版本，或与 GPL 第 2.0 版或后续版本兼容的许可证作为“变更许可证”（“兼容”指依该变更许可证提供的软件可与依 GPL 第 2.0 版或后续版本提供的软件包含于同一程序）；许可方可不经限制地指定其他变更许可证。
+
+2. 在“额外使用授权”中：(a) 指定一项不对本许可证所授予权利施加任何额外限制的额外使用授权；或 (b) 填写“无”。
+
+3. 指定一个变更日期。
+
+4. 不以任何其他方式修改本许可证。
+
+说明
+
+Business Source License（本文件，即“本许可证”）不是开源许可证。但如本许可证所述，本作品最终将按开源许可证提供。
+
+(c) 2017 MariaDB Corporation Ab，保留所有权利。“Business Source License”是 MariaDB Corporation Ab 的商标。
+
+────────────────────────────────────────────────────────────────────────
+
+END · 完
