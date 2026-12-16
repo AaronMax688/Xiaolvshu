@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="效率书 图标 01 正面封面">
+  <title>效率书 · 01 正面封面</title>
+  <!-- 白底 -->
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <!-- scale-center: 主体围绕画布中心放大 1.36 倍 -->
+  <g transform="translate(256 256) scale(1.36) translate(-256 -256)">
+  <!-- 书页（右侧与底部露出） -->
+  <rect x="180" y="130" width="176" height="264" rx="12" fill="#DCFCE7"/>
+  <!-- 封面 -->
+  <rect x="164" y="116" width="176" height="264" rx="14" fill="#16A34A"/>
+  <!-- 书脊 -->
+  <path d="M178 116 H196 V380 H178 A14 14 0 0 1 164 366 V130 A14 14 0 0 1 178 116 Z" fill="#15803D"/>
+  <!-- 闪电 -->
+  <path d="M13 2 L3 14 H12 L11 22 L21 10 H12 Z" fill="#FACC15" transform="translate(262 248) scale(6) translate(-12 -12)"/>
+  </g>
+</svg>

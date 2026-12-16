@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="效率书 图标 08 六边形">
+  <title>效率书 · 08 六边形</title>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <!-- 绿色六边形（圆角） -->
+  <path d="M256 84 L405 170 V342 L256 428 L107 342 V170 Z" fill="#16A34A" stroke="#16A34A" stroke-width="24" stroke-linejoin="round"/>
+  <!-- 白色书本 -->
+  <rect x="186" y="168" width="140" height="176" rx="12" fill="#FFFFFF"/>
+  <path d="M198 168 H214 V344 H198 A12 12 0 0 1 186 332 V180 A12 12 0 0 1 198 168 Z" fill="#BBF7D0"/>
+  <!-- 闪电 -->
+  <g transform="translate(272 256) scale(4.4) translate(-12 -12)">
+    <path d="M13 2 L3 14 H12 L11 22 L21 10 H12 Z" fill="#FACC15" stroke="#16A34A" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"/>
+  </g>
+</svg>

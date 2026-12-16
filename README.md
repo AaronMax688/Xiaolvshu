@@ -13,4 +13,5 @@ Xiaolvshu is a Personal Agent designed to improve users’ efficiency in accessi
 
 ## Brand assets
 
-- [logos/logo-preview.html](./logos/logo-preview.html) — 10 flat vector logo concepts (green book + lightning bolt, white background, pure SVG)
+- [logos/app-icons/index.html](./logos/app-icons/index.html) — 10 mobile app icon concepts (green book + lightning bolt, white background, pure hand-written SVG)
+- `logos/app-icons/icon-01-cover.svg` … `icon-10-fan-pages.svg` — the 10 icon files, 512×512, flat vector, no bitmaps or gradients

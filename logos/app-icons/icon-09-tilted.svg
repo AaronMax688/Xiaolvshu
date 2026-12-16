@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="效率书 图标 09 倾斜动感">
+  <title>效率书 · 09 倾斜动感</title>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <!-- scale-center: 主体围绕画布中心放大 1.14 倍 -->
+  <g transform="translate(256 256) scale(1.14) translate(-256 -256)">
+  <!-- 速度线 -->
+  <g stroke="#4ADE80" stroke-width="16" stroke-linecap="round">
+    <path d="M92 196 H150"/>
+    <path d="M68 256 H150"/>
+    <path d="M92 316 H150"/>
+  </g>
+  <!-- 倾斜的书本 -->
+  <g transform="rotate(14 256 256)">
+    <rect x="214" y="132" width="164" height="252" rx="12" fill="#DCFCE7"/>
+    <rect x="198" y="118" width="164" height="252" rx="14" fill="#16A34A"/>
+    <path d="M212 118 H230 V370 H212 A14 14 0 0 1 198 356 V132 A14 14 0 0 1 212 118 Z" fill="#15803D"/>
+    <path d="M13 2 L3 14 H12 L11 22 L21 10 H12 Z" fill="#FACC15" transform="translate(296 244) scale(5.6) translate(-12 -12)"/>
+  </g>
+  </g>
+</svg>

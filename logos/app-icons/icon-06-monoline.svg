@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="效率书 图标 06 单线描边">
+  <title>效率书 · 06 单线描边</title>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <!-- scale-center: 主体围绕画布中心放大 1.32 倍 -->
+  <g transform="translate(256 256) scale(1.32) translate(-256 -256)">
+  <g fill="none" stroke="#16A34A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 书本轮廓 -->
+    <rect x="156" y="122" width="200" height="268" rx="20"/>
+    <!-- 书脊线 -->
+    <path d="M196 122 V390"/>
+    <!-- 封面文字线 -->
+    <path d="M236 338 H316"/>
+  </g>
+  <!-- 闪电 -->
+  <path d="M13 2 L3 14 H12 L11 22 L21 10 H12 Z" fill="#FACC15" transform="translate(276 232) scale(5.2) translate(-12 -12)"/>
+  </g>
+</svg>
