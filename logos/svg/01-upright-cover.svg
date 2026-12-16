@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">小绿书 Logo 01 · 立书</title>
+  <desc id="logo-desc">白底、绿色立书封面、白色简笔机器人与青柠书签的微 3D 矢量标志。</desc>
+  <defs>
+
+    <linearGradient id="l1-cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2DD190"/>
+      <stop offset="0.48" stop-color="#14A571"/>
+      <stop offset="1" stop-color="#0A6B50"/>
+    </linearGradient>
+    <linearGradient id="l1-spine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#062F24"/>
+      <stop offset="0.55" stop-color="#0E5F49"/>
+      <stop offset="1" stop-color="#0A4A39"/>
+    </linearGradient>
+    <linearGradient id="l1-pages" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8FFFA"/>
+      <stop offset="1" stop-color="#C6EBD8"/>
+    </linearGradient>
+    <linearGradient id="l1-shine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="l1-ribbon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D2FA8E"/>
+      <stop offset="0.55" stop-color="#B9F26B"/>
+      <stop offset="1" stop-color="#8BD84A"/>
+    </linearGradient>
+    
+  </defs>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+
+  <ellipse cx="252" cy="436" rx="146" ry="14" fill="#0B3D2E" opacity="0.10"/>
+  <!-- 书芯与外封底：向右下错位，形成克制的厚度 -->
+  <rect x="152" y="116" width="226" height="296" rx="28" fill="#0A4737"/>
+  <rect x="149" y="113" width="224" height="296" rx="27" fill="url(#l1-pages)"/>
+  <g stroke="#84C9AC" stroke-width="2.2" opacity="0.75">
+    <path d="M 366 144 V 372"/>
+    <path d="M 372 150 V 365"/>
+  </g>
+  <!-- 书签飘带 -->
+  <path d="M 306 372 H 330 V 438 L 318 428 L 306 438 Z" fill="url(#l1-ribbon)"/>
+  <path d="M 325 372 H 330 V 438 L 318 428 L 325 419 Z" fill="#5EA636" opacity="0.28"/>
+  <!-- 封面与书脊 -->
+  <rect x="140" y="104" width="220" height="298" rx="28" fill="url(#l1-cover)"/>
+  <rect x="140" y="104" width="220" height="298" rx="28" fill="url(#l1-shine)"/>
+  <rect x="108" y="112" width="54" height="286" rx="22" fill="url(#l1-spine)"/>
+  <rect x="117" y="128" width="8" height="254" rx="4" fill="#FFFFFF" opacity="0.15"/>
+  <rect x="108" y="166" width="54" height="13" rx="6.5" fill="#052A20" opacity="0.58"/>
+  <rect x="112" y="180" width="42" height="3" rx="1.5" fill="#FFFFFF" opacity="0.12"/>
+  <rect x="108" y="344" width="54" height="13" rx="6.5" fill="#052A20" opacity="0.58"/>
+  <rect x="112" y="358" width="42" height="3" rx="1.5" fill="#FFFFFF" opacity="0.12"/>
+  <rect x="160" y="124" width="180" height="258" rx="20" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.16"/>
+  <g transform="translate(250 242) scale(1.18)" opacity="1.0" fill="none" stroke="#FFFFFF" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-64" y="-14" width="14" height="28" rx="6" fill="none"/><rect x="50" y="-14" width="14" height="28" rx="6" fill="none"/><path d="M 0 -42 L 0 -58"/><circle cx="0" cy="-64" r="7.2" fill="#B9F26B" stroke="#FFFFFF" stroke-width="4.75"/><rect x="-50" y="-42" width="100" height="84" rx="24" fill="none"/><circle cx="-21" cy="1" r="7.4" fill="#B9F26B" stroke="none" stroke-width="2.5"/><circle cx="21" cy="1" r="7.4" fill="#B9F26B" stroke="none" stroke-width="2.5"/><path d="M -14 23 H 14"/></g>
+  <!-- 封面下部的标题暗示与青柠点缀 -->
+  <rect x="184" y="344" width="70" height="9" rx="4.5" fill="#FFFFFF" opacity="0.66"/>
+  <rect x="184" y="360" width="46" height="9" rx="4.5" fill="#FFFFFF" opacity="0.38"/>
+  <circle cx="306" cy="353" r="7" fill="#B9F26B"/>
+  <circle cx="303.5" cy="350.5" r="2.2" fill="#FFFFFF" opacity="0.55"/>
+
+</svg>

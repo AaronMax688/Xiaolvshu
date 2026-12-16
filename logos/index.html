@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>小绿书 · 十款 Logo 概念提案</title>
+  <style>
+    :root {
+      --ink: #0B3D2E;
+      --forest: #0E5C45;
+      --green: #14A06D;
+      --emerald: #25C386;
+      --lime: #B9F26B;
+      --mint: #E8F7EF;
+      --paper: #F4F8F5;
+      --line: #E0ECE5;
+      --muted: #5E756A;
+      --soft: #8AA096;
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 520px at 88% -6%, rgba(185, 242, 107, .22), transparent 62%),
+        radial-gradient(900px 480px at -8% 18%, rgba(37, 195, 134, .12), transparent 60%),
+        var(--paper);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+    }
+    .wrap { width: min(1280px, calc(100% - 48px)); margin: 0 auto; }
+    header { padding: 58px 0 30px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font: 600 12px/1 ui-monospace, "SFMono-Regular", Consolas, monospace;
+      letter-spacing: .18em; text-transform: uppercase; color: var(--forest);
+      padding: 8px 12px; border: 1px solid rgba(14, 92, 69, .18); border-radius: 999px;
+      background: rgba(255, 255, 255, .7);
+    }
+    .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); display: inline-block; }
+    h1 {
+      margin: 22px 0 16px;
+      font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      font-weight: 700; font-size: clamp(38px, 5.4vw, 70px); line-height: 1.12; letter-spacing: -.02em;
+    }
+    h1 em { font-style: normal; color: var(--green); position: relative; white-space: nowrap; }
+    h1 em::after {
+      content: ""; position: absolute; left: 2px; right: 2px; bottom: 6px; height: 10px;
+      background: var(--lime); z-index: -1; border-radius: 4px; opacity: .8;
+    }
+    .lede { max-width: 760px; margin: 0; color: #3E5A4D; font-size: 16.5px; }
+    .specs {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px;
+    }
+    .spec {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line);
+      font-size: 13px; color: #385647; box-shadow: 0 4px 14px rgba(11, 61, 46, .035);
+    }
+    .spec b { font-weight: 700; color: var(--ink); }
+    .spec .dot { width: 10px; height: 10px; border-radius: 3px; background: #fff; border: 1px solid #C8D9D0; }
+    .rule {
+      height: 1px; background: linear-gradient(90deg, rgba(11,61,46,.22), rgba(11,61,46,.06) 55%, transparent);
+      margin: 8px 0 30px;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px;
+      padding-bottom: 24px;
+    }
+    .card {
+      display: grid; grid-template-columns: 264px minmax(0, 1fr);
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 16px; gap: 20px; align-items: stretch;
+      box-shadow: 0 10px 30px rgba(11, 61, 46, .045);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #C9E2D5; box-shadow: 0 18px 40px rgba(11, 61, 46, .09); }
+    .stage {
+      display: block; background: #FFFFFF; border-radius: 16px; overflow: hidden;
+      align-self: center; aspect-ratio: 1 / 1; border: 1px solid #EDF4F0;
+    }
+    .stage img { display: block; width: 100%; height: 100%; object-fit: contain; background: #FFFFFF; }
+    .info { display: flex; flex-direction: column; min-width: 0; padding: 6px 6px 4px 0; }
+    .meta { display: flex; align-items: center; gap: 12px; }
+    .num {
+      flex: 0 0 auto; width: 40px; height: 40px; border-radius: 13px;
+      display: grid; place-items: center;
+      font: 700 13px/1 ui-monospace, "SFMono-Regular", Consolas, monospace;
+      color: var(--ink); background: var(--mint); border: 1px solid #CDEBDD;
+    }
+    h2 { margin: 0; font-size: 23px; line-height: 1.15; letter-spacing: .01em; font-weight: 700; }
+    h2 small { margin-left: 8px; font-size: 12.5px; font-weight: 500; color: var(--muted); letter-spacing: .02em; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag {
+      font-size: 11.5px; line-height: 1; padding: 6px 9px; border-radius: 999px;
+      color: var(--forest); background: #F2F9F5; border: 1px solid #DCEFE5;
+    }
+    .info p { margin: 12px 0 16px; font-size: 13.4px; line-height: 1.72; color: #4A6357; }
+    .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .palette { display: flex; align-items: center; gap: 6px; }
+    .chip { width: 17px; height: 17px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+    .palette code { margin-left: 4px; font: 600 11px/1 ui-monospace, Consolas, monospace; color: var(--soft); letter-spacing: .02em; }
+    .actions { display: flex; gap: 7px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 12px;
+      border-radius: 10px; font-size: 12.5px; font-weight: 600; text-decoration: none;
+      transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .btn.ghost { color: var(--forest); border: 1px solid #D5E7DD; background: #fff; }
+    .btn.ghost:hover { background: #F3FAF6; border-color: #BBDCCB; }
+    .btn.solid { color: #fff; background: var(--forest); border: 1px solid var(--forest); }
+    .btn.solid:hover { background: #0A4A38; border-color: #0A4A38; transform: translateY(-1px); }
+    .notes {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+      margin: 10px 0 34px;
+    }
+    .note { background: rgba(255,255,255,.72); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+    .note h3 { margin: 0 0 6px; font-size: 14px; letter-spacing: .02em; }
+    .note p { margin: 0; font-size: 12.8px; line-height: 1.7; color: var(--muted); }
+    footer { padding: 10px 0 44px; color: var(--soft); font-size: 12.5px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer code { font-family: ui-monospace, Consolas, monospace; color: var(--muted); }
+    @media (max-width: 1120px) {
+      .card { grid-template-columns: 220px minmax(0, 1fr); gap: 16px; }
+      .info p { font-size: 13px; }
+    }
+    @media (max-width: 920px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { grid-template-columns: 240px minmax(0, 1fr); }
+      .notes { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 28px, 1280px); }
+      header { padding-top: 36px; }
+      .card { grid-template-columns: 1fr; }
+      .stage { max-width: 320px; margin: 0 auto; width: 100%; }
+      .info { padding: 0 4px 4px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .card { break-inside: avoid; box-shadow: none; }
+      .actions { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="eyebrow"><i></i>Xiaolvshu · Brand Exploration · 2026</span>
+      <h1>小绿书 · 十款 <em>Logo</em> 概念提案</h1>
+      <p class="lede">围绕“绿色书本 + 简笔机器人”两个核心母题，用纯 SVG 代码手写十种构图：统一白底、平面设计语言、克制的渐变与错位体块制造微 3D 体积。每一款均可独立缩放、无损输出。</p>
+      <div class="specs">
+        <span class="spec"><span class="dot"></span><b>白底</b> #FFFFFF</span>
+        <span class="spec"><b>10 款</b> 独立方案</span>
+        <span class="spec"><b>512 × 512</b> viewBox 矢量画布</span>
+        <span class="spec"><b>纯代码</b> 手写 SVG，无位图、无生图模型</span>
+        <span class="spec"><b>脚本</b> <code>scripts/generate_logos.py</code></span>
+      </div>
+    </header>
+    <div class="rule"></div>
+    <main>
+      <section class="grid" aria-label="十款 Logo 方案">
+
+      <article class="card" data-index="01">
+        <a class="stage" href="svg/01-upright-cover.svg" target="_blank" rel="noopener" aria-label="查看立书原图">
+          <img src="svg/01-upright-cover.svg" alt="小绿书 Logo 01：立书" width="512" height="512" loading="lazy"/>
+        </a>
+        <div class="info">
+          <div class="meta">
+            <span class="num">01</span>
+            <div class="title">
+              <h2>立书<small>封面经典</small></h2>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">经典</span><span class="tag">书脊结构</span><span class="tag">柔和渐变</span></div>
+          <p>直立的绿色精装书，左侧深色书脊与右下错位的书芯构成克制的厚度；白色简笔机器人直接画在封面上，青柠书签从书底垂出，是最稳妥、最像“正式品牌标志”的一版。</p>
+          <div class="foot">
+            <div class="palette" aria-label="主色板"><span class="chip" style="background:#2DD190" title="#2DD190"></span><span class="chip" style="background:#0A6B50" title="#0A6B50"></span><span class="chip" style="background:#B9F26B" title="#B9F26B"></span><code>#0A6B50</code></div>
+            <div class="actions">
+              <a class="btn ghost" href="svg/01-upright-cover.svg" target="_blank" rel="noopener">查看原图</a>
+              <a class="btn solid" href="svg/01-upright-cover.svg" download>下载 SVG</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-index="02">
+        <a class="stage" href="svg/02-open-book-bot.svg" target="_blank" rel="noopener" aria-label="查看开卷原图">
+          <img src="svg/02-open-book-bot.svg" alt="小绿书 Logo 02：开卷" width="512" height="512" loading="lazy"/>
+        </a>
+        <div class="info">
+          <div class="meta">
+            <span class="num">02</span>
+            <div class="title">
+              <h2>开卷<small>机器人探头</small></h2>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">叙事感</span><span class="tag">对称</span><span class="tag">层叠书页</span></div>
+          <p>绿色书本向两侧摊开，机器人从书脊中探出头，颈部被书页自然遮住；四层由深到浅的书页边线表现出厚度，整体亲和、有“助手陪你阅读”的故事性。</p>
+          <div class="foot">
+            <div class="palette" aria-label="主色板"><span class="chip" style="background:#14A06D" title="#14A06D"></span><span class="chip" style="background:#D6F0E2" title="#D6F0E2"></span><span class="chip" style="background:#B9F26B" title="#B9F26B"></span><code>#D6F0E2</code></div>
+            <div class="actions">
+              <a class="btn ghost" href="svg/02-open-book-bot.svg" target="_blank" rel="noopener">查看原图</a>
+              <a class="btn solid" href="svg/02-open-book-bot.svg" download>下载 SVG</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-index="03">
+        <a class="stage" href="svg/03-isometric-cube.svg" target="_blank" rel="noopener" aria-label="查看方寸原图">
+          <img src="svg/03-isometric-cube.svg" alt="小绿书 Logo 03：方寸" width="512" height="512" loading="lazy"/>
+        </a>
+        <div class="info">
+          <div class="meta">
+            <span class="num">03</span>
+            <div class="title">
+              <h2>方寸<small>等距书砖</small></h2>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">等距 3D</span><span class="tag">几何</span><span class="tag">强识别</span></div>
+          <p>把厚书抽象成一块等距视角的“书砖”：顶面是绿色封皮，左面是带竹节的书脊，右面是浅绿书芯；白色机器人徽记直立在封皮中央，不做投影变形，缩小后五官依然清楚，体块感和系列延展性最好。</p>
+          <div class="foot">
+            <div class="palette" aria-label="主色板"><span class="chip" style="background:#35D493" title="#35D493"></span><span class="chip" style="background:#0E6E56" title="#0E6E56"></span><span class="chip" style="background:#E3F7EE" title="#E3F7EE"></span><code>#0E6E56</code></div>
+            <div class="actions">
+              <a class="btn ghost" href="svg/03-isometric-cube.svg" target="_blank" rel="noopener">查看原图</a>
+              <a class="btn solid" href="svg/03-isometric-cube.svg" download>下载 SVG</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-index="04">
+        <a class="stage" href="svg/04-circular-seal.svg" target="_blank" rel="noopener" aria-label="查看徽章原图">
+          <img src="svg/04-circular-seal.svg" alt="小绿书 Logo 04：徽章" width="512" height="512" loading="lazy"/>
+        </a>
+        <div class="info">
+          <div class="meta">
+            <span class="num">04</span>
+            <div class="title">
+              <h2>徽章<small>圆形书章</small></h2>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">徽章</span><span class="tag">高对比</span><span class="tag">应用图标</span></div>
+          <p>绿色渐变圆章包裹奶白内盘，机器人端坐在打开的绿色书本上方，整体像一枚认证印章或 App 图标。缩到 32px 仍能辨认出圆形轮廓、机器人和书页三层结构。</p>
+          <div class="foot">
+            <div class="palette" aria-label="主色板"><span class="chip" style="background:#2BCB8E" title="#2BCB8E"></span><span class="chip" style="background:#0A5E48" title="#0A5E48"></span><span class="chip" style="background:#E6F8EE" title="#E6F8EE"></span><code>#0A5E48</code></div>
+            <div class="actions">
+              <a class="btn ghost" href="svg/04-circular-seal.svg" target="_blank" rel="noopener">查看原图</a>
+              <a class="btn solid" href="svg/04-circular-seal.svg" download>下载 SVG</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-index="05">
+        <a class="stage" href="svg/05-tilted-ribbon.svg" target="_blank" rel="noopener" aria-label="查看斜读原图">
+          <img src="svg/05-tilted-ribbon.svg" alt="小绿书 Logo 05：斜读" width="512" height="512" loading="lazy"/>
+        </a>
+        <div class="info">
+          <div class="meta">
+            <span class="num">05</span>
+            <div class="title">
+              <h2>斜读<small>绿皮书签</small></h2>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">动感</span><span class="tag">大机器人</span><span class="tag">青柠飘带</span></div>
+          <p>书本逆时针倾斜 8 度，打破正面站立的呆板；封面机器人放大到 1.32 倍成为绝对主角，深绿书脊与从书底探出的青柠长书签让轮廓更有节奏。</p>
+          <div class="foot">
+            <div class="palette" aria-label="主色板"><span class="chip" style="background:#2FD392" title="#2FD392"></span><span class="chip" style="background:#0A6B50" title="#0A6B50"></span><span class="chip" style="background:#D8FC9B" title="#D8FC9B"></span><code>#0A6B50</code></div>
+            <div class="actions">
+              <a class="btn ghost" href="svg/05-tilted-ribbon.svg" target="_blank" rel="noopener">查看原图</a>
+              <a class="btn solid" href="svg/05-tilted-ribbon.svg" download>下载 SVG</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-index="06">
+        <a class="stage" href="svg/06-book-stack.svg" target="_blank" rel="noopener" aria-label="查看叠层原图">
+          <img src="svg/06-book-stack.svg" alt="小绿书 Logo 06：叠层" width="512" height="512" loading="lazy"/>
+        </a>
+        <div class="info">
+          <div class="meta">
+            <span class="num">06</span>
+            <div class="title">
+              <h2>叠层<small>三书塔</small></h2>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">斜投影</span><span class="tag">层叠</span><span class="tag">效率隐喻</span></div>
+          <p>三本厚书以斜投影方式自下而上堆叠，颜色由深林绿过渡到明亮翡翠绿，寓意知识积累与效率提升。机器人作为白色小徽记落在顶层书脊，体量克制、不抢体块。</p>
+          <div class="foot">
+            <div class="palette" aria-label="主色板"><span class="chip" style="background:#2ACD8D" title="#2ACD8D"></span><span class="chip" style="background:#0F7B5B" title="#0F7B5B"></span><span class="chip" style="background:#B9F26B" title="#B9F26B"></span><code>#0F7B5B</code></div>
+            <div class="actions">
+              <a class="btn ghost" href="svg/06-book-stack.svg" target="_blank" rel="noopener">查看原图</a>
+              <a class="btn solid" href="svg/06-book-stack.svg" download>下载 SVG</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-index="07">
+        <a class="stage" href="svg/07-page-wings.svg" target="_blank" rel="noopener" aria-label="查看书翼原图">
+          <img src="svg/07-page-wings.svg" alt="小绿书 Logo 07：书翼" width="512" height="512" loading="lazy"/>
+        </a>
+        <div class="info">
+          <div class="meta">
+            <span class="num">07</span>
+            <div class="title">
+              <h2>书翼<small>翻页成翼</small></h2>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">对称徽记</span><span class="tag">羽翼</span><span class="tag">轻盈</span></div>
+          <p>摊开的绿色书本向两侧翻飞出四片书页，像一对翅膀托起中央的机器人圆章；林绿大翼与青柠内翼分层叠压，是十款里轮廓最舒展、品牌感最强的一版。</p>
+          <div class="foot">
+            <div class="palette" aria-label="主色板"><span class="chip" style="background:#8FE68A" title="#8FE68A"></span><span class="chip" style="background:#0C825D" title="#0C825D"></span><span class="chip" style="background:#E0FBA4" title="#E0FBA4"></span><code>#0C825D</code></div>
+            <div class="actions">
+              <a class="btn ghost" href="svg/07-page-wings.svg" target="_blank" rel="noopener">查看原图</a>
+              <a class="btn solid" href="svg/07-page-wings.svg" download>下载 SVG</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-index="08">
+        <a class="stage" href="svg/08-line-art.svg" target="_blank" rel="noopener" aria-label="查看一笔线稿原图">
+          <img src="svg/08-line-art.svg" alt="小绿书 Logo 08：一笔线稿" width="512" height="512" loading="lazy"/>
+        </a>
+        <div class="info">
+          <div class="meta">
+            <span class="num">08</span>
+            <div class="title">
+              <h2>一笔线稿<small>极简描边</small></h2>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">线稿</span><span class="tag">极简</span><span class="tag">单色友好</span></div>
+          <p>只用圆头描边勾勒书本与机器人，封面只铺一层极浅的薄荷绿，保留“绿色书本”的语义但不堆叠色块；靠错位底板和青柠书签提供轻微的纸片挤出感。最容易做单色印刷、刺绣或小尺寸界面图标。</p>
+          <div class="foot">
+            <div class="palette" aria-label="主色板"><span class="chip" style="background:#1FBE83" title="#1FBE83"></span><span class="chip" style="background:#0B5542" title="#0B5542"></span><span class="chip" style="background:#C4EAD6" title="#C4EAD6"></span><code>#0B5542</code></div>
+            <div class="actions">
+              <a class="btn ghost" href="svg/08-line-art.svg" target="_blank" rel="noopener">查看原图</a>
+              <a class="btn solid" href="svg/08-line-art.svg" download>下载 SVG</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-index="09">
+        <a class="stage" href="svg/09-page-loop.svg" target="_blank" rel="noopener" aria-label="查看环抱原图">
+          <img src="svg/09-page-loop.svg" alt="小绿书 Logo 09：环抱" width="512" height="512" loading="lazy"/>
+        </a>
+        <div class="info">
+          <div class="meta">
+            <span class="num">09</span>
+            <div class="title">
+              <h2>环抱<small>书页成环</small></h2>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">环形构图</span><span class="tag">合页</span><span class="tag">信息闭环</span></div>
+          <p>两册绿色书页弯成半个圆环，在顶部和底部留出合页缝隙，像双手环抱中央的机器人；书页层线沿弧线延伸，顶部青柠圆点与底部书签让抽象环形重新落回“书”的语义。</p>
+          <div class="foot">
+            <div class="palette" aria-label="主色板"><span class="chip" style="background:#2BC98C" title="#2BC98C"></span><span class="chip" style="background:#0A5B46" title="#0A5B46"></span><span class="chip" style="background:#B9F26B" title="#B9F26B"></span><code>#0A5B46</code></div>
+            <div class="actions">
+              <a class="btn ghost" href="svg/09-page-loop.svg" target="_blank" rel="noopener">查看原图</a>
+              <a class="btn solid" href="svg/09-page-loop.svg" download>下载 SVG</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-index="10">
+        <a class="stage" href="svg/10-chat-book.svg" target="_blank" rel="noopener" aria-label="查看对话原图">
+          <img src="svg/10-chat-book.svg" alt="小绿书 Logo 10：对话" width="512" height="512" loading="lazy"/>
+        </a>
+        <div class="info">
+          <div class="meta">
+            <span class="num">10</span>
+            <div class="title">
+              <h2>对话<small>气泡绿书</small></h2>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">产品语义</span><span class="tag">圆角</span><span class="tag">对话气泡</span></div>
+          <p>绿色圆角书封同时是一只对话气泡，左下角的气泡尾巴自然融入书底；机器人下方三个“输入中”圆点，把书、机器人和信息对话三种含义收进一个安静、现代的轮廓里。</p>
+          <div class="foot">
+            <div class="palette" aria-label="主色板"><span class="chip" style="background:#33D694" title="#33D694"></span><span class="chip" style="background:#0B6B50" title="#0B6B50"></span><span class="chip" style="background:#B9F26B" title="#B9F26B"></span><code>#0B6B50</code></div>
+            <div class="actions">
+              <a class="btn ghost" href="svg/10-chat-book.svg" target="_blank" rel="noopener">查看原图</a>
+              <a class="btn solid" href="svg/10-chat-book.svg" download>下载 SVG</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      </section>
+      <section class="notes" aria-label="设计说明">
+        <div class="note">
+          <h3>统一的设计基线</h3>
+          <p>十款方案共享同一组森林绿、翡翠绿、薄荷绿与青柠点缀色；绿色书本负责“知识 / 阅读”，白色或深绿简笔机器人负责“智能助手”，所有造型都控制在 2–3 层明暗关系内，避免厚重拟物。</p>
+        </div>
+        <div class="note">
+          <h3>微 3D 的实现方式</h3>
+          <p>不使用位图阴影或滤镜堆叠：体积来自书脊明暗条、向右下错位的书芯、层叠页边、斜投影体块以及局部45°高光。渐变只承担受光方向提示，放大后仍是干净的矢量面。</p>
+        </div>
+        <div class="note">
+          <h3>使用与修改建议</h3>
+          <p>Logo 本身均为图形标，未把中英文标准字烘焙进 SVG，方便后续单独设计字标。缩小到 24–32px 时优先选择 03、04、05、08、10；需要单色印刷或刺绣时优先选择 08 的线稿结构。</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>小绿书 Xiaolvshu · Logo 概念稿 · 所有图形均为原创纯矢量代码生成</span>
+      <span><code>logos/svg/01…10.svg</code> · 重新生成：<code>python scripts/generate_logos.py</code></span>
+    </footer>
+  </div>
+  <!-- 方案索引（供自动化脚本或后续页面读取）：[{&quot;num&quot;: &quot;01&quot;, &quot;name&quot;: &quot;立书&quot;, &quot;file&quot;: &quot;svg/01-upright-cover.svg&quot;}, {&quot;num&quot;: &quot;02&quot;, &quot;name&quot;: &quot;开卷&quot;, &quot;file&quot;: &quot;svg/02-open-book-bot.svg&quot;}, {&quot;num&quot;: &quot;03&quot;, &quot;name&quot;: &quot;方寸&quot;, &quot;file&quot;: &quot;svg/03-isometric-cube.svg&quot;}, {&quot;num&quot;: &quot;04&quot;, &quot;name&quot;: &quot;徽章&quot;, &quot;file&quot;: &quot;svg/04-circular-seal.svg&quot;}, {&quot;num&quot;: &quot;05&quot;, &quot;name&quot;: &quot;斜读&quot;, &quot;file&quot;: &quot;svg/05-tilted-ribbon.svg&quot;}, {&quot;num&quot;: &quot;06&quot;, &quot;name&quot;: &quot;叠层&quot;, &quot;file&quot;: &quot;svg/06-book-stack.svg&quot;}, {&quot;num&quot;: &quot;07&quot;, &quot;name&quot;: &quot;书翼&quot;, &quot;file&quot;: &quot;svg/07-page-wings.svg&quot;}, {&quot;num&quot;: &quot;08&quot;, &quot;name&quot;: &quot;一笔线稿&quot;, &quot;file&quot;: &quot;svg/08-line-art.svg&quot;}, {&quot;num&quot;: &quot;09&quot;, &quot;name&quot;: &quot;环抱&quot;, &quot;file&quot;: &quot;svg/09-page-loop.svg&quot;}, {&quot;num&quot;: &quot;10&quot;, &quot;name&quot;: &quot;对话&quot;, &quot;file&quot;: &quot;svg/10-chat-book.svg&quot;}] -->
+</body>
+</html>

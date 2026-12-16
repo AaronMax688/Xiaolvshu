@@ -10,3 +10,11 @@ Xiaolvshu is a Personal Agent designed to improve users’ efficiency in accessi
 - [待实现.md](./待实现.md) — task board (pending → done)
 - [服务端功能.md](./服务端功能.md) — server-side function inventory
 - [AGENTS.md](./AGENTS.md) — collaboration rules for agents and contributors
+
+## Brand assets
+
+Ten SVG logo concepts (white background, flat vector green book with a line-art robot) live in [`logos/`](./logos). Open [`logos/index.html`](./logos/index.html) to browse and download them; regenerate every file with:
+
+```bash
+python scripts/generate_logos.py
+```

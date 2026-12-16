@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">小绿书 Logo 02 · 开卷</title>
+  <desc id="logo-desc">白底、绿色摊开书本、从书脊中探头的简笔机器人，带层叠书页的微 3D 矢量标志。</desc>
+  <defs>
+
+    <linearGradient id="l2-page-l" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D6F0E2"/>
+    </linearGradient>
+    <linearGradient id="l2-page-r" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4FFF9"/>
+      <stop offset="1" stop-color="#BFE9D6"/>
+    </linearGradient>
+    <linearGradient id="l2-cover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#116A51"/>
+      <stop offset="1" stop-color="#07382B"/>
+    </linearGradient>
+    <linearGradient id="l2-head" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EAF9F1"/>
+    </linearGradient>
+    
+  </defs>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+
+  <ellipse cx="256" cy="416" rx="172" ry="15" fill="#0B3D2E" opacity="0.10"/>
+  <!-- 机器人：头部先画，书页随后遮住颈部，形成“从书中探头”的关系 -->
+  <rect x="241" y="196" width="30" height="68" rx="11" fill="#CFF0DE" stroke="#0D5B45" stroke-width="7"/>
+  <g transform="translate(256 158) scale(1.0)" opacity="1.0" fill="none" stroke="#0D5B45" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"><rect x="-64" y="-14" width="14" height="28" rx="6" fill="#D5F2E2"/><rect x="50" y="-14" width="14" height="28" rx="6" fill="#D5F2E2"/><path d="M 0 -42 L 0 -58"/><circle cx="0" cy="-64" r="7.2" fill="#B9F26B" stroke="#0D5B45" stroke-width="5.18"/><rect x="-50" y="-42" width="100" height="84" rx="24" fill="url(#l2-head)"/><circle cx="-21" cy="1" r="7.4" fill="#B9F26B" stroke="#0D5B45" stroke-width="3.0"/><circle cx="21" cy="1" r="7.4" fill="#B9F26B" stroke="#0D5B45" stroke-width="3.0"/><path d="M -14 23 H 14"/></g>
+  <!-- 书的底封与三层书芯：逐层上移，制造厚度 -->
+  <path d="M 256 270 C 212 244 154 236 94 256 L 80 356 C 148 340 208 356 256 392 Z" fill="url(#l2-cover)"/>
+  <path d="M 256 270 C 300 244 358 236 418 256 L 432 356 C 364 340 304 356 256 392 Z" fill="url(#l2-cover)"/>
+  <path d="M 256 264 C 212 238 156 230 98 248 L 86 344 C 148 328 208 342 256 378 Z" fill="#7DCBAB"/>
+  <path d="M 256 264 C 300 238 356 230 414 248 L 426 344 C 364 328 304 342 256 378 Z" fill="#9DDCC0"/>
+  <path d="M 256 258 C 212 232 158 224 102 242 L 90 338 C 150 322 208 336 256 372 Z" fill="#C0E9D6"/>
+  <path d="M 256 258 C 300 232 354 224 410 242 L 422 338 C 362 322 304 336 256 372 Z" fill="#D9F3E6"/>
+  <!-- 最上层书页 -->
+  <path d="M 256 252 C 214 228 158 220 100 238 L 88 338 C 150 324 208 338 256 372 Z" fill="url(#l2-page-l)"/>
+  <path d="M 256 252 C 298 228 354 220 412 238 L 424 338 C 362 324 304 338 256 372 Z" fill="url(#l2-page-r)"/>
+  <!-- 页顶高光 -->
+  <path d="M 250 248 C 210 226 158 218 104 234" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.85"/>
+  <path d="M 262 248 C 302 226 354 218 408 234" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.85"/>
+  <!-- 页面内容线 -->
+  <g fill="none" stroke="#2E9272" stroke-linecap="round" opacity="0.42">
+    <path d="M 138 286 L 208 274" stroke-width="7"/>
+    <path d="M 134 304 L 222 290" stroke-width="7"/>
+    <path d="M 130 322 L 194 313" stroke-width="7"/>
+    <path d="M 374 286 L 304 274" stroke-width="7"/>
+    <path d="M 378 304 L 290 290" stroke-width="7"/>
+    <path d="M 382 322 L 318 313" stroke-width="7"/>
+    <path d="M 334 278 L 360 286" stroke-width="6" stroke="#0F8F64" opacity="0.85"/>
+  </g>
+  <circle cx="366" cy="258" r="6" fill="#B9F26B"/>
+  <!-- 书脊中缝与两侧内阴影 -->
+  <path d="M 250 254 C 250 294 250 332 250 368" fill="none" stroke="#0B4B39" stroke-width="9" opacity="0.10"/>
+  <path d="M 262 254 C 262 294 262 332 262 368" fill="none" stroke="#0B4B39" stroke-width="9" opacity="0.08"/>
+  <path d="M 256 254 C 256 294 256 334 256 372" fill="none" stroke="#0B4B39" stroke-width="5.5" stroke-linecap="round"/>
+
+</svg>
