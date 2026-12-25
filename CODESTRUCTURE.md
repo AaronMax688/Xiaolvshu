@@ -10,8 +10,12 @@
 
 ```text
 main/
-├── 启动效率书.bat                                  # Windows 一键启动交互菜单（桌面端/服务端/手机/测试，自动配镜像）
+├── 启动效率书.bat                                  # Windows 一键启动与打包菜单（桌面/服务端/手机/Android APK/iOS 指引/测试）
 ├── 启动本地电脑服务端.bat                           # Windows 极简一键启动本地电脑 7×24 服务端（可设开机自启）
+├── .github/workflows/
+│   └── build.yml                                   # GitHub Actions 双端云打包（Ubuntu 打 Android APK + macOS 打无签名 iOS IPA）
+├── scripts/
+│   └── build_ios.sh                                # macOS 专用 iOS 一键打包脚本（支持 --unsigned / --ipa / --run）
 ├── bin/
 │   └── xiaolvshu_server.dart                       # 独立纯 Dart 无界面本地电脑服务端 CLI 入口
 ├── docs/

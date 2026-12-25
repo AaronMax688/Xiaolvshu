@@ -88,7 +88,9 @@
 
 ### 2. 安装依赖、测试与运行
 
-**Windows 用户一键启动**：直接双击仓库根目录的 [启动效率书.bat](./启动效率书.bat)（交互菜单：桌面端 / 仅电脑服务端 / 手机真机 / 一键测试），或双击 [启动本地电脑服务端.bat](./启动本地电脑服务端.bat) 直接启动 7×24 电脑服务端（自动配置国内镜像源）。
+* **Windows 一键启动与 Android 打包**：双击 [启动效率书.bat](./启动效率书.bat)（支持桌面端运行 / 仅电脑服务端 / 手机真机调试 / **一键打 Android 通用与分架构瘦身 APK** / 一键测试），或双击 [启动本地电脑服务端.bat](./启动本地电脑服务端.bat) 直启 7×24 电脑服务端。
+* **macOS 本地 iOS 打包**：在 Mac 终端执行 `chmod +x scripts/build_ios.sh && ./scripts/build_ios.sh`（支持无签名 `.ipa`、正式签名 `.ipa` 与直连真机运行）。
+* **无苹果设备云端打 Android / iOS 包**：在 GitHub 仓库的 **Actions** 页选择 `Build Xiaolvshu (Android & iOS)` 点击 **Run workflow**（或推送 `v*` 标签），由云端同时产出 Android APK 与 iOS 无签名 `.ipa` 安装包（配置文件：[.github/workflows/build.yml](./.github/workflows/build.yml)）。
 
 命令行方式：
 

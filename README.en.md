@@ -85,9 +85,11 @@ All search APIs and open feeds operate **in parallel**; a failure in one source 
   $env:FLUTTER_STORAGE_BASE_URL = "https://mirror.sjtu.edu.cn/flutter"
   ```
 
-### 2. Install, Test & Run
+### 2. Install, Test, Run & Build
 
-**Windows One-Click Launch**: Double-click [启动效率书.bat](./启动效率书.bat) for an interactive launch menu (Desktop App / Local Companion Server / Connected Mobile Device / Tests), or double-click [启动本地电脑服务端.bat](./启动本地电脑服务端.bat) to start the headless 24/7 desktop server directly.
+* **Windows One-Click Launch & Android Build**: Double-click [启动效率书.bat](./启动效率书.bat) (Desktop App / Local Companion Server / Mobile Debug / **One-click Android Release APK & split-per-ABI build** / Tests), or double-click [启动本地电脑服务端.bat](./启动本地电脑服务端.bat) for the headless 24/7 server.
+* **macOS Local iOS Build**: Run `chmod +x scripts/build_ios.sh && ./scripts/build_ios.sh` on macOS (supports unsigned `.ipa`, signed `.ipa`, and direct device run).
+* **Cloud Build for Android & iOS (No Mac Required)**: Open the **Actions** tab on GitHub, select `Build Xiaolvshu (Android & iOS)`, and click **Run workflow** (or push a `v*` tag) to build Android APKs and an unsigned iOS `.ipa` in the cloud ([.github/workflows/build.yml](./.github/workflows/build.yml)).
 
 Via CLI:
 

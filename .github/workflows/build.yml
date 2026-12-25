@@ -1,0 +1,107 @@
+name: Build Xiaolvshu (Android & iOS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: '选择要打包的目标平台'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - android
+          - ios
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  analyze-and-test:
+    name: 静态检查与单元测试
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v4
+
+      - name: 安装 Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: 拉取依赖并执行检查与测试
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+
+  build-android:
+    name: 打包 Android APK (Release)
+    needs: analyze-and-test
+    if: ${{ github.event_name == 'push' || inputs.platform == 'all' || inputs.platform == 'android' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v4
+
+      - name: 配置 Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: 安装 Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: 构建通用 APK 与分架构瘦身 APK
+        run: |
+          flutter pub get
+          flutter build apk --release
+          flutter build apk --release --split-per-abi
+
+      - name: 上传 Android 安装包 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Xiaolvshu-Android-APKs
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            build/app/outputs/flutter-apk/app-*-release.apk
+          retention-days: 30
+
+  build-ios:
+    name: 打包 iOS (macOS 云端构建无签名 IPA)
+    needs: analyze-and-test
+    if: ${{ github.event_name == 'push' || inputs.platform == 'all' || inputs.platform == 'ios' }}
+    runs-on: macos-latest
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v4
+
+      - name: 安装 Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: 构建 iOS Release (--no-codesign) 并封装无签名 IPA
+        run: |
+          flutter pub get
+          flutter build ios --release --no-codesign
+          mkdir -p build/ios/unsigned/Payload
+          cp -R build/ios/iphoneos/Runner.app build/ios/unsigned/Payload/
+          cd build/ios/unsigned
+          zip -qry Xiaolvshu-iOS-unsigned.ipa Payload
+
+      - name: 上传 iOS 无签名安装包 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Xiaolvshu-iOS-unsigned-IPA
+          path: build/ios/unsigned/Xiaolvshu-iOS-unsigned.ipa
+          retention-days: 30
