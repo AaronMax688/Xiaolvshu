@@ -61,12 +61,62 @@ class _AgentChatPageState extends State<AgentChatPage> {
 
     setState(() => _sending = true);
     try {
-      final result = await widget.container.turnOrchestrator.handleUserTurn(
-        sessionKey: TurnOrchestrator.curatorSessionKey,
-        userInput: trimmed,
-      );
+      final settings = await widget.container.database.loadSettings();
+      bool profileUpdated = false;
+
+      if (settings.useRemoteDesktopServer && settings.remoteServerUrl.trim().isNotEmpty) {
+        final now = DateTime.now();
+        await widget.container.database.appendAgentMessage(
+          AgentMessage(
+            id: 'u_${now.microsecondsSinceEpoch}',
+            sessionKey: TurnOrchestrator.curatorSessionKey,
+            role: 'user',
+            content: trimmed,
+            createdAt: now,
+          ),
+        );
+        try {
+          final remoteRes = await widget.container.remoteServerClient.sendRemoteAgentChat(
+            baseUrl: settings.remoteServerUrl.trim(),
+            sessionKey: TurnOrchestrator.curatorSessionKey,
+            message: trimmed,
+          );
+          profileUpdated = remoteRes.profileUpdated;
+          await widget.container.database.appendAgentMessage(
+            AgentMessage(
+              id: 'a_${DateTime.now().microsecondsSinceEpoch}',
+              sessionKey: TurnOrchestrator.curatorSessionKey,
+              role: 'assistant',
+              content: remoteRes.replyText,
+              createdAt: DateTime.now(),
+            ),
+          );
+          if (profileUpdated) {
+            final latest = await widget.container.remoteServerClient
+                .fetchInterestProfile(settings.remoteServerUrl.trim());
+            await widget.container.database.saveInterestProfile(latest);
+          }
+        } catch (e) {
+          await widget.container.database.appendAgentMessage(
+            AgentMessage(
+              id: 'a_${DateTime.now().microsecondsSinceEpoch}',
+              sessionKey: TurnOrchestrator.curatorSessionKey,
+              role: 'assistant',
+              content: '通过本地电脑服务端执行对话失败：$e',
+              createdAt: DateTime.now(),
+            ),
+          );
+        }
+      } else {
+        final result = await widget.container.turnOrchestrator.handleUserTurn(
+          sessionKey: TurnOrchestrator.curatorSessionKey,
+          userInput: trimmed,
+        );
+        profileUpdated = result.profileUpdated;
+      }
+
       await _loadData();
-      if (result.profileUpdated) {
+      if (profileUpdated) {
         widget.onProfileUpdated?.call();
       }
       if (_scrollController.hasClients) {

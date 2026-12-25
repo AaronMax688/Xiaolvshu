@@ -24,6 +24,10 @@
   * **前台**：启动增量补齐、网络恢复（`netRecover`）自动重试；
   * **Android 后台**：默认省电 `WorkManager` 周期拉取，并支持用户在设置中手动开启 **Android 强后台模式**（前台服务常驻通知 + 电池优化白名单引导）；
   * **iOS 后台**：配置 `BGAppRefreshTask` / `BGProcessingTask` 系统调度，配合切回前台秒级补齐（遵循 iOS 客观系统边界）。
+* **可选「本地电脑作为服务端」（7×24 私有协同节点）**：
+  * 支持将用户自己的 Windows / macOS / Linux 电脑直接变成效率书私有服务端，彻底突破手机端后台限制且无需购买云服务器；
+  * **双启动方式**：桌面版 App 设置页一键开启（自动展示局域网 IP 与 Bearer Token），或通过独立纯 Dart 命令行 `dart run bin/xiaolvshu_server.dart --port 8787` 挂在常开电脑/NAS 上；
+  * 手机端通过局域网或 Tailscale 连接后，可秒级同步候选池落盘离线刷流、回传反馈与画像，甚至可免配手机端 API Key 直接复用电脑端密钥执行精读与助手对话；关闭即可随时恢复 100% 手机单机模式。
 * **隐身式 Personal Agent 策展闭环**：
   * 卡片「多看这类 / 不感兴趣 / 收藏」以及自然语言对话（策展助手 / 卡片内联追问）均会直接更新本地 `USER_INTERESTS` 画像、屏蔽词与信息源权重；
   * 支持 DeepSeek 原生服务端联网工具（`deepseek_web_search` / `deepseek_read_url`）与 5 个端侧工具，配合会话摘要检查点控制上下文预算。
@@ -94,8 +98,11 @@ flutter test
 
 # 在已连接的 Android / iOS 设备或 Windows 桌面运行
 flutter run
-# 或指定 Windows 桌面快速预览
+# 或指定 Windows 桌面快速预览（内置「本机作为服务端」开关）
 flutter run -d windows
+
+# 也可将电脑作为独立无界面 7×24 本地服务端启动（纯 Dart）
+dart run bin/xiaolvshu_server.dart --port 8787 --interval 20
 ```
 
 ### 3. 首次使用建议

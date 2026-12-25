@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 
 import '../../models/feed_item.dart';
 import '../../models/source_models.dart';
-import '../../storage/secure_key_store.dart';
+import '../../storage/key_store.dart';
 import '../article_extractor.dart';
 import '../source_registry.dart';
 import '../url_normalizer.dart';

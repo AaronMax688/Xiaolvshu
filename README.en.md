@@ -24,6 +24,10 @@
   * **Foreground**: Incremental catch-up on launch/resume and automatic network-recovery (`netRecover`) retry;
   * **Android background**: Battery-friendly `WorkManager` periodic sync by default, plus an optional **Strong Foreground Mode** switch (persistent notification foreground service + battery optimization whitelist prompt);
   * **iOS background**: Configured with `BGAppRefreshTask` / `BGProcessingTask` plus instant foreground catch-up (respecting iOS OS background limits).
+* **Optional Local Desktop Companion Server (Private 24/7 Node)**:
+  * Turn your own Windows / macOS / Linux PC into a private 24/7 Xiaolvshu server with zero cloud hosting cost, overcoming mobile OS background restrictions;
+  * **Two ways to run**: One-tap toggle inside the Desktop App Settings (auto-discovers LAN URLs & generates a Bearer Token), or standalone headless CLI via `dart run bin/xiaolvshu_server.dart --port 8787`;
+  * Phones connect over LAN or Tailscale to sync pre-screened feeds into local SQLite for offline reading, push feedback/interest updates, and reuse the desktop's API keys for deep reading & curator chat—while staying 100% standalone whenever disconnected.
 * **Curator Personal Agent feedback loop**:
   * Card actions (like more / not interested / bookmark) and natural-language instructions directly update your local `USER_INTERESTS` profile, negative keywords, and source weights;
   * Supports DeepSeek native server-side web tools (`deepseek_web_search` / `deepseek_read_url`), 5 local agent tools, and rolling session summary checkpoints.
@@ -93,8 +97,11 @@ flutter test
 
 # Run on a connected Android/iOS device or Windows desktop
 flutter run
-# Or preview on Windows desktop
+# Or preview on Windows desktop (includes built-in Companion Server toggle)
 flutter run -d windows
+
+# Or launch the standalone headless local desktop server (pure Dart)
+dart run bin/xiaolvshu_server.dart --port 8787 --interval 20
 ```
 
 ### 3. First-time Setup

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_container.dart';
@@ -8,7 +9,7 @@ import '../../core/models/app_settings.dart';
 import '../../core/storage/secure_key_store.dart';
 import '../theme/app_theme.dart';
 
-/// 模型密钥、平行搜索源与前后台双态运行设置页
+/// 模型密钥、平行搜索源、前后台双态运行与「本地电脑服务端」配置页
 class SettingsPage extends StatefulWidget {
   final AppContainer container;
 
@@ -35,7 +36,16 @@ class _SettingsPageState extends State<SettingsPage> {
   final _rssHubBaseCtrl = TextEditingController();
   final _searxngBaseCtrl = TextEditingController();
 
+  // 本地电脑服务端（宿主）与手机连接（客户端）
+  final _desktopPortCtrl = TextEditingController(text: '8787');
+  final _desktopIntervalCtrl = TextEditingController(text: '20');
+  final _remoteUrlCtrl = TextEditingController();
+  final _remoteTokenCtrl = TextEditingController();
+
+  List<String> _desktopUrls = [];
+  String _desktopToken = '';
   bool _saving = false;
+  bool _testingRemote = false;
 
   @override
   void initState() {
@@ -58,6 +68,10 @@ class _SettingsPageState extends State<SettingsPage> {
     _githubTokenCtrl.dispose();
     _rssHubBaseCtrl.dispose();
     _searxngBaseCtrl.dispose();
+    _desktopPortCtrl.dispose();
+    _desktopIntervalCtrl.dispose();
+    _remoteUrlCtrl.dispose();
+    _remoteTokenCtrl.dispose();
     super.dispose();
   }
 
@@ -72,6 +86,7 @@ class _SettingsPageState extends State<SettingsPage> {
     _tavilyKeyCtrl.text = (await ks.read(SecretKeyNames.tavilyApiKey)) ?? '';
     _exaKeyCtrl.text = (await ks.read(SecretKeyNames.exaApiKey)) ?? '';
     _githubTokenCtrl.text = (await ks.read(SecretKeyNames.githubToken)) ?? '';
+    _remoteTokenCtrl.text = (await ks.read(SecretKeyNames.remoteServerToken)) ?? '';
 
     _l1BaseCtrl.text = s.l1Model.baseUrl;
     _l1ModelCtrl.text = s.l1Model.model;
@@ -79,8 +94,109 @@ class _SettingsPageState extends State<SettingsPage> {
     _l2ModelCtrl.text = s.l2Model.model;
     _rssHubBaseCtrl.text = s.rssHubBaseUrl;
     _searxngBaseCtrl.text = s.searxngBaseUrl;
+    _desktopPortCtrl.text = s.desktopServerPort.toString();
+    _desktopIntervalCtrl.text = s.desktopServerAutoRefillMinutes.toString();
+    _remoteUrlCtrl.text = s.remoteServerUrl;
+
+    if (AppContainer.isDesktopHost) {
+      _desktopToken = await widget.container.localCompanionServer.ensureAccessToken();
+      if (widget.container.localCompanionServer.isRunning) {
+        _desktopUrls = await widget.container.localCompanionServer.discoverReachableUrls();
+      }
+    }
 
     if (mounted) setState(() => _settings = s);
+  }
+
+  Future<void> _toggleDesktopServer(bool enable) async {
+    final server = widget.container.localCompanionServer;
+    final port = (int.tryParse(_desktopPortCtrl.text.trim()) ?? 8787).clamp(1024, 65535);
+    final interval = (int.tryParse(_desktopIntervalCtrl.text.trim()) ?? 20).clamp(0, 360);
+
+    try {
+      List<String> urls = [];
+      if (enable) {
+        if (server.isRunning) await server.stop();
+        urls = await server.start(port: port, autoRefillMinutes: interval);
+        _desktopToken = server.accessToken;
+      } else {
+        await server.stop();
+      }
+      final updated = _settings.copyWith(
+        desktopServerEnabled: enable,
+        desktopServerPort: port,
+        desktopServerAutoRefillMinutes: interval,
+      );
+      await widget.container.database.saveSettings(updated);
+      if (!mounted) return;
+      setState(() {
+        _settings = updated;
+        _desktopUrls = urls;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            enable
+                ? '本地电脑服务端已启动，监听端口 ${server.port}'
+                : '本地电脑服务端已停止',
+          ),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('操作本地电脑服务端失败：$e')),
+      );
+    }
+  }
+
+  Future<void> _regenerateDesktopToken() async {
+    final server = widget.container.localCompanionServer;
+    final newToken = await server.ensureAccessToken(regenerate: true);
+    if (!mounted) return;
+    setState(() => _desktopToken = newToken);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('已重置电脑服务端访问令牌，请同步更新手机端 Token')),
+    );
+  }
+
+  Future<void> _testAndSyncRemoteServer() async {
+    if (_testingRemote) return;
+    setState(() => _testingRemote = true);
+    try {
+      await widget.container.keyStore.write(
+        SecretKeyNames.remoteServerToken,
+        _remoteTokenCtrl.text,
+      );
+      final baseUrl = _remoteUrlCtrl.text.trim();
+      final status = await widget.container.remoteServerClient.checkStatus(baseUrl);
+      final synced = await widget.container.remoteServerClient.syncToLocalDatabase(
+        baseUrl: baseUrl,
+        localDb: widget.container.database,
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            '连接成功（协议 v${status.protocolVersion} · 电脑未读池 ${status.unreadStock} 条），'
+            '已同步 ${synced.syncedItems} 条内容到本机！',
+          ),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('连接测试失败：$e')),
+      );
+    } finally {
+      if (mounted) setState(() => _testingRemote = false);
+    }
+  }
+
+  Future<void> _copyText(String label, String text) async {
+    await Clipboard.setData(ClipboardData(text: text));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('已复制$label')));
   }
 
   Future<void> _saveAll() async {
@@ -94,6 +210,15 @@ class _SettingsPageState extends State<SettingsPage> {
       await ks.write(SecretKeyNames.tavilyApiKey, _tavilyKeyCtrl.text);
       await ks.write(SecretKeyNames.exaApiKey, _exaKeyCtrl.text);
       await ks.write(SecretKeyNames.githubToken, _githubTokenCtrl.text);
+      await ks.write(SecretKeyNames.remoteServerToken, _remoteTokenCtrl.text);
+
+      final desktopPort =
+          (int.tryParse(_desktopPortCtrl.text.trim()) ?? _settings.desktopServerPort)
+              .clamp(1024, 65535);
+      final desktopInterval =
+          (int.tryParse(_desktopIntervalCtrl.text.trim()) ??
+                  _settings.desktopServerAutoRefillMinutes)
+              .clamp(0, 360);
 
       final updated = _settings.copyWith(
         l1Model: _settings.l1Model.copyWith(
@@ -108,6 +233,9 @@ class _SettingsPageState extends State<SettingsPage> {
         ),
         rssHubBaseUrl: _rssHubBaseCtrl.text.trim(),
         searxngBaseUrl: _searxngBaseCtrl.text.trim(),
+        desktopServerPort: desktopPort,
+        desktopServerAutoRefillMinutes: desktopInterval,
+        remoteServerUrl: _remoteUrlCtrl.text.trim(),
       );
       await widget.container.database.saveSettings(updated);
       final bgStatus = await widget.container.backgroundScheduler.applySettings(updated);
@@ -131,6 +259,8 @@ class _SettingsPageState extends State<SettingsPage> {
   Widget build(BuildContext context) {
     final isIos = !kIsWeb && Platform.isIOS;
     final isAndroid = !kIsWeb && Platform.isAndroid;
+    final isDesktop = AppContainer.isDesktopHost;
+    final serverRunning = widget.container.localCompanionServer.isRunning;
 
     return Scaffold(
       appBar: AppBar(
@@ -146,6 +276,140 @@ class _SettingsPageState extends State<SettingsPage> {
       body: ListView(
         padding: const EdgeInsets.all(14),
         children: [
+          if (isDesktop) ...[
+            _SectionCard(
+              title: '把当前电脑作为效率书服务端（7×24 私有节点）',
+              subtitle:
+                  '开启后，你的电脑将按设定间隔持续抓取与两级筛选资讯，手机端可随时局域网或 Tailscale 连接同步，彻底突破手机后台限制且无需购买云服务器。',
+              children: [
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    serverRunning ? '本地电脑服务端运行中（端口 ${widget.container.localCompanionServer.port}）' : '开启本地电脑服务端',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: serverRunning ? XiaolvshuTheme.deepGreen : null,
+                    ),
+                  ),
+                  subtitle: const Text('所有接口均受 Bearer Token 鉴权保护，不会暴露本地 API Key'),
+                  value: serverRunning,
+                  onChanged: _toggleDesktopServer,
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _PlainField(
+                        controller: _desktopPortCtrl,
+                        label: '监听端口（默认 8787）',
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _PlainField(
+                        controller: _desktopIntervalCtrl,
+                        label: '定时巡检间隔（分钟）',
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                if (_desktopToken.isNotEmpty)
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF0FDF4),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: const Color(0xFFBBF7D0)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            const Text(
+                              '访问令牌（Token）',
+                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                            ),
+                            const Spacer(),
+                            TextButton(
+                              onPressed: () => _copyText('访问令牌', _desktopToken),
+                              child: const Text('复制'),
+                            ),
+                            TextButton(
+                              onPressed: _regenerateDesktopToken,
+                              child: const Text('重置'),
+                            ),
+                          ],
+                        ),
+                        SelectableText(
+                          _desktopToken,
+                          style: const TextStyle(fontFamily: 'monospace', fontSize: 12.5),
+                        ),
+                      ],
+                    ),
+                  ),
+                if (_desktopUrls.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  const Text(
+                    '手机端连接地址（点击复制，若连不上请放行系统防火墙端口）：',
+                    style: TextStyle(fontSize: 12, color: Color(0xFF4B5563)),
+                  ),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: _desktopUrls
+                        .map(
+                          (u) => ActionChip(
+                            avatar: const Icon(Icons.copy, size: 14),
+                            label: Text(u),
+                            onPressed: () => _copyText('连接地址', u),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ],
+              ],
+            ),
+            const SizedBox(height: 12),
+          ],
+
+          _SectionCard(
+            title: '连接我的本地电脑服务端（可选 · 手机协同）',
+            subtitle:
+                '开启后，本设备将优先从你自己的电脑服务端同步候选池、回传卡片反馈并可免配本地 Key 复用电脑端精读/助手；关闭即可 100% 离线单机运行。',
+            children: [
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('启用远程本地电脑服务端'),
+                subtitle: const Text('手机端推荐与电脑端配合，享受 7×24 后台筛选与毫秒级同步'),
+                value: _settings.useRemoteDesktopServer,
+                onChanged: (v) => setState(
+                  () => _settings = _settings.copyWith(useRemoteDesktopServer: v),
+                ),
+              ),
+              _PlainField(
+                controller: _remoteUrlCtrl,
+                label: '电脑服务端地址（如 http://192.168.1.8:8787）',
+              ),
+              const SizedBox(height: 8),
+              _SecretField(
+                controller: _remoteTokenCtrl,
+                label: '电脑服务端访问令牌（Bearer Token）',
+              ),
+              const SizedBox(height: 10),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: OutlinedButton.icon(
+                  onPressed: _testingRemote ? null : _testAndSyncRemoteServer,
+                  icon: const Icon(Icons.sync_rounded, size: 18),
+                  label: Text(_testingRemote ? '正在连接并同步...' : '测试连接并立即同步'),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+
           _SectionCard(
             title: 'DeepSeek 主密钥（单 Key 跑通搜 + 抓 + 筛 + 精读）',
             subtitle: '所有 API Key 均通过系统 Keychain / Android Keystore 加密存储，永不上传任何第三方服务器。',
@@ -198,7 +462,7 @@ class _SettingsPageState extends State<SettingsPage> {
           _SectionCard(
             title: '前后台双态运行模式',
             subtitle: isIos
-                ? 'iOS 受系统策略限制不支持无服务端 7×24 强常驻；已自动采用 BGAppRefreshTask + 切回前台秒级补齐。'
+                ? 'iOS 受系统策略限制不支持无服务端 7×24 强常驻；可配合「连接我的本地电脑服务端」获得真正 7×24 巡检。'
                 : '默认采用省电 WorkManager 周期调度；Android 可手动开启前台服务强后台模式持续巡检。',
             children: [
               RadioGroup<BackgroundMode>(
@@ -365,7 +629,7 @@ class _SecretFieldState extends State<_SecretField> {
       controller: widget.controller,
       obscureText: _obscure,
       decoration: InputDecoration(
-        labelText: widget.label,
+        labelText: labelText,
         isDense: true,
         border: const OutlineInputBorder(),
         suffixIcon: IconButton(
@@ -375,4 +639,6 @@ class _SecretFieldState extends State<_SecretField> {
       ),
     );
   }
+
+  String get labelText => widget.label;
 }

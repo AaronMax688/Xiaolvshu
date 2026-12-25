@@ -10,6 +10,8 @@
 
 ```text
 main/
+├── bin/
+│   └── xiaolvshu_server.dart                       # 独立纯 Dart 无界面本地电脑服务端 CLI 入口
 ├── docs/
 │   └── ARCHITECTURE_SPEC.md                        # 阶段一架构与两级 AI 筛选漏斗规格
 ├── android/                                        # Android 工程（已配国内阿里云镜像、前台服务权限与 Service）
@@ -18,16 +20,20 @@ main/
 ├── lib/
 │   ├── main.dart                                   # 应用启动入口与 XiaolvshuBootstrapApp 装配外壳
 │   ├── core/
-│   │   ├── app_container.dart                      # 组合根 AppContainer（显式依赖注入装配）
+│   │   ├── app_container.dart                      # 组合根 AppContainer（显式依赖注入 + 桌面端自动拉起本地服务端）
 │   │   ├── models/
-│   │   │   ├── feed_item.dart                      # FeedItem / RawFeedItem / CoverImage / FeedItemOrigin / RefreshReason
+│   │   │   ├── feed_item.dart                      # FeedItem(含JSON序列化) / RawFeedItem / CoverImage / RefreshReason
 │   │   │   ├── interest_profile.dart               # InterestProfile / InterestTag（MD5 Hash 缓存与检索词派生）
-│   │   │   ├── app_settings.dart                   # AppSettings / ModelEndpointConfig / BackgroundMode
+│   │   │   ├── app_settings.dart                   # AppSettings（含电脑宿主与手机连接配置）/ ModelEndpointConfig / BackgroundMode
 │   │   │   ├── source_models.dart                  # InfoErrorCode / InfoError / SourceEnvelope / SourceHealthRecord
 │   │   │   └── agent_models.dart                   # AgentMessage / SummaryCheckpoint / AgentToolCall / AgentTurnResult
 │   │   ├── storage/
-│   │   │   ├── app_database.dart                   # AppDatabase（Drift + NativeDatabase + SQLite FTS5 全文检索）
-│   │   │   └── secure_key_store.dart               # KeyStore / SecureKeyStore / InMemoryKeyStore / SecretKeyNames
+│   │   │   ├── app_database.dart                   # 纯 Dart AppDatabase（Drift + NativeDatabase + SQLite FTS5 全文检索）
+│   │   │   ├── key_store.dart                      # 纯 Dart KeyStore / InMemoryKeyStore / FileKeyStore / SecretKeyNames
+│   │   │   └── secure_key_store.dart               # SecureKeyStore（Flutter 系统 Keychain/Keystore 实现）
+│   │   ├── server/
+│   │   │   ├── local_companion_server.dart         # LocalCompanionServer（dart:io HttpServer + Token 鉴权 + 7×24 定时巡检）
+│   │   │   └── remote_server_client.dart           # RemoteServerClient（手机端对接电脑服务端 HTTP 客户端与本地同步）
 │   │   ├── sources/
 │   │   │   ├── url_normalizer.dart                 # UrlNormalizer（追踪参数清理与跨源 dedupeKey）
 │   │   │   ├── article_extractor.dart              # ArticleExtractor（Dart 原生 Readability/Defuddle + 登录墙检测）
@@ -129,6 +135,16 @@ main/
 * Android 标准档：`Workmanager().registerPeriodicTask(kBackgroundRefreshTaskId, ...)`。
 * Android 强后台档：`FlutterForegroundTask.startService(...)`（`foregroundServiceType="dataSync"`），并通过 `requestIgnoreBatteryOptimization()` 引导白名单。
 * iOS：配置 `BGAppRefreshTask` / `BGProcessingTask` + `HomeShell.didChangeAppLifecycleState(resumed)` 切回前台秒级补齐。
+
+### 3.6 本地电脑服务端与手机远程同步（`LocalCompanionServer` / `RemoteServerClient`）
+* **服务端（`LocalCompanionServer`）**：
+  * 桌面 App 设置页一键启停，或通过独立纯 Dart 入口 `dart run bin/xiaolvshu_server.dart --port 8787` 启动；
+  * `ensureAccessToken({regenerate})`：生成/重置 28 位随机 Bearer Token；
+  * `start({bindHost, port, autoRefillMinutes, overrideToken})`：绑定 `HttpServer`，启动 `Timer.periodic` 7×24 巡检并返回本机可连接局域网 IPv4 URL 列表；
+  * 全部 HTTP API：`GET /api/v1/ping`（公开）、`GET /api/v1/status`、`GET /api/v1/feed`、`POST /api/v1/refill`、`GET|PUT /api/v1/interests`、`POST /api/v1/items/<id>/(feedback|content|analyze)`、`GET /api/v1/sources/health`、`POST /api/v1/sources/<id>/probe`、`POST /api/v1/agent/chat`（除 ping 外全需 `Authorization: Bearer <token>`）。
+* **手机客户端（`RemoteServerClient`）**：
+  * `checkStatus(baseUrl)`、`syncToLocalDatabase({baseUrl, localDb})`、`triggerRemoteRefill(...)`、`pushItemFeedback(...)`、`requestRemoteContent(...)`、`requestRemoteDeepAnalysis(...)`、`sendRemoteAgentChat(...)`；
+  * 已深度整合进 `FeedCoordinator` 与 `AgentChatPage`：当手机启用 `useRemoteDesktopServer` 时自动走电脑服务端并同步落盘本地 SQLite，关闭后 100% 恢复单机运行。
 
 ---
 

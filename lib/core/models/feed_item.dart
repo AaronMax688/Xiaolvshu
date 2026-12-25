@@ -192,4 +192,64 @@ class FeedItem {
   String encodeTags() => jsonEncode(tags);
   String encodeEvidenceUrls() => jsonEncode(evidenceUrls);
   String? encodeCover() => cover == null ? null : jsonEncode(cover!.toJson());
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'dedupeKey': dedupeKey,
+        'sourceId': sourceId,
+        'sourceName': sourceName,
+        'title': title,
+        'url': url,
+        'author': author,
+        'summary': summary,
+        'fullContent': fullContent,
+        'aiDeepAnalysis': aiDeepAnalysis,
+        'cover': cover?.toJson(),
+        'score': score,
+        'scoreReason': scoreReason,
+        'tags': tags,
+        'evidenceUrls': evidenceUrls,
+        'publishedAt': publishedAt.millisecondsSinceEpoch,
+        'fetchedAt': fetchedAt.millisecondsSinceEpoch,
+        'origin': origin.name,
+        'isRead': isRead,
+        'isBookmarked': isBookmarked,
+        'feedback': feedback,
+      };
+
+  factory FeedItem.fromJson(Map<String, dynamic> json) {
+    return FeedItem(
+      id: (json['id'] ?? '').toString(),
+      dedupeKey: (json['dedupeKey'] ?? '').toString(),
+      sourceId: (json['sourceId'] ?? '').toString(),
+      sourceName: (json['sourceName'] ?? '').toString(),
+      title: (json['title'] ?? '').toString(),
+      url: (json['url'] ?? '').toString(),
+      author: json['author']?.toString(),
+      summary: (json['summary'] ?? '').toString(),
+      fullContent: json['fullContent']?.toString(),
+      aiDeepAnalysis: json['aiDeepAnalysis']?.toString(),
+      cover: json['cover'] is Map
+          ? CoverImage.fromJson(Map<String, dynamic>.from(json['cover'] as Map))
+          : null,
+      score: (json['score'] as num?)?.toDouble() ?? 6.0,
+      scoreReason: (json['scoreReason'] ?? '').toString(),
+      tags: ((json['tags'] as List?) ?? const []).map((e) => e.toString()).toList(),
+      evidenceUrls:
+          ((json['evidenceUrls'] as List?) ?? const []).map((e) => e.toString()).toList(),
+      publishedAt: DateTime.fromMillisecondsSinceEpoch(
+        (json['publishedAt'] as num?)?.toInt() ?? DateTime.now().millisecondsSinceEpoch,
+      ),
+      fetchedAt: DateTime.fromMillisecondsSinceEpoch(
+        (json['fetchedAt'] as num?)?.toInt() ?? DateTime.now().millisecondsSinceEpoch,
+      ),
+      origin: FeedItemOrigin.values.firstWhere(
+        (o) => o.name == json['origin'],
+        orElse: () => FeedItemOrigin.fresh,
+      ),
+      isRead: json['isRead'] as bool? ?? false,
+      isBookmarked: json['isBookmarked'] as bool? ?? false,
+      feedback: (json['feedback'] as num?)?.toInt() ?? 0,
+    );
+  }
 }

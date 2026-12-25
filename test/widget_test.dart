@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,6 +10,7 @@ import 'package:xiaolvshu/core/models/app_settings.dart';
 import 'package:xiaolvshu/core/models/feed_item.dart';
 import 'package:xiaolvshu/core/models/interest_profile.dart';
 import 'package:xiaolvshu/core/models/source_models.dart';
+import 'package:xiaolvshu/core/server/remote_server_client.dart';
 import 'package:xiaolvshu/core/sources/adapters/rss_source.dart';
 import 'package:xiaolvshu/core/sources/article_extractor.dart';
 import 'package:xiaolvshu/core/sources/source_registry.dart';
@@ -367,6 +370,96 @@ void main() {
       expect(find.text('效率书 · 发现'), findsOneWidget);
       expect(find.text('效率书首条测试卡片'), findsOneWidget);
       expect(find.byType(NavigationBar), findsOneWidget);
+    });
+  });
+
+  group('本地电脑服务端 ↔ 手机远程客户端联调', () {
+    test('Token 鉴权拦截、状态查询、条目与画像同步、卡片反馈回传', () async {
+      // 绕过 flutter_test 默认返回 400 的全局 HttpOverrides，使用真实本地回环 TCP 联调
+      final prevOverrides = HttpOverrides.current;
+      HttpOverrides.global = null;
+      addTearDown(() => HttpOverrides.global = prevOverrides);
+
+      // 1. 启动电脑端宿主内存实例
+      final serverDb = await AppDatabase.inMemory();
+      final serverKeyStore = InMemoryKeyStore();
+      final now = DateTime.now();
+      await serverDb.saveInterestProfile(
+        InterestProfile.defaultProfile().copyWith(
+          rawInterestsText: '端侧推理与本地 AI 服务端',
+        ),
+      );
+      await serverDb.upsertFeedItems([
+        FeedItem(
+          id: 'srv_item_1',
+          dedupeKey: 'srv_k1',
+          sourceId: 'github',
+          sourceName: 'GitHub',
+          title: '电脑服务端筛选出的高分文章',
+          url: 'https://example.com/desktop-server-1',
+          summary: '电脑 7×24 巡检后写入，供手机秒级拉取',
+          score: 9.3,
+          tags: const ['端侧AI'],
+          publishedAt: now,
+          fetchedAt: now,
+        ),
+      ]);
+
+      final desktopContainer = await AppContainer.bootstrap(
+        database: serverDb,
+        keyStore: serverKeyStore,
+        autoStartDesktopServer: false,
+      );
+      addTearDown(desktopContainer.dispose);
+
+      await desktopContainer.localCompanionServer.start(
+        bindHost: '127.0.0.1',
+        port: 0,
+        autoRefillMinutes: 0,
+        overrideToken: 'test_secret_token_2026',
+      );
+      final baseUrl = 'http://127.0.0.1:${desktopContainer.localCompanionServer.port}';
+
+      // 2. 错误 Token 必须被 401 拦截
+      final badClient = RemoteServerClient(
+        dio: Dio(),
+        keyStore: InMemoryKeyStore({SecretKeyNames.remoteServerToken: 'wrong_token'}),
+      );
+      await expectLater(
+        badClient.checkStatus(baseUrl),
+        throwsA(isA<RemoteServerException>().having((e) => e.statusCode, 'statusCode', 401)),
+      );
+
+      // 3. 正确 Token 连接电脑并同步到手机本地 SQLite
+      final phoneDb = await AppDatabase.inMemory();
+      addTearDown(phoneDb.close);
+      final phoneClient = RemoteServerClient(
+        dio: Dio(),
+        keyStore: InMemoryKeyStore({SecretKeyNames.remoteServerToken: 'test_secret_token_2026'}),
+      );
+
+      final status = await phoneClient.checkStatus(baseUrl);
+      expect(status.running, isTrue);
+      expect(status.unreadStock, equals(1));
+
+      final synced = await phoneClient.syncToLocalDatabase(
+        baseUrl: baseUrl,
+        localDb: phoneDb,
+      );
+      expect(synced.syncedItems, equals(1));
+      expect(synced.remoteProfile?.rawInterestsText, contains('本地 AI 服务端'));
+      expect(await phoneDb.countUnreadStock(), equals(1));
+
+      // 4. 手机端发送“不感兴趣”反馈回传电脑端，电脑端画像与条目状态同步更新
+      await phoneClient.pushItemFeedback(
+        baseUrl: baseUrl,
+        itemId: 'srv_item_1',
+        feedback: -1,
+      );
+      final updatedOnServer = await serverDb.getFeedItemById('srv_item_1');
+      final updatedProfileOnServer = await serverDb.loadInterestProfile();
+      expect(updatedOnServer?.feedback, equals(-1));
+      expect(updatedProfileOnServer.negativeKeywords, contains('端侧AI'));
     });
   });
 }

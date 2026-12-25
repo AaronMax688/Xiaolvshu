@@ -108,6 +108,21 @@ class AppSettings {
   /// 瀑布流视图模式：true = 双列瀑布流，false = 单列信息流（借鉴 Folo/Read You 视图切换）
   final bool masonryView;
 
+  /// 【电脑端宿主】是否将当前电脑作为效率书本地服务端（支持 7×24 巡检供手机连接）
+  final bool desktopServerEnabled;
+
+  /// 【电脑端宿主】本地服务端监听端口（默认 8787）
+  final int desktopServerPort;
+
+  /// 【电脑端宿主】电脑端后台自动巡检拉取间隔（分钟，默认 20）
+  final int desktopServerAutoRefillMinutes;
+
+  /// 【手机端连接】是否连接用户自己的本地电脑服务端（关闭则纯手机端侧独立运行）
+  final bool useRemoteDesktopServer;
+
+  /// 【手机端连接】本地电脑服务端地址（如 http://192.168.1.8:8787 或 Tailscale IP）
+  final String remoteServerUrl;
+
   const AppSettings({
     required this.l1Model,
     required this.l2Model,
@@ -132,6 +147,11 @@ class AppSettings {
     this.lowStockThreshold = 15,
     this.l1BatchSize = 60,
     this.masonryView = true,
+    this.desktopServerEnabled = false,
+    this.desktopServerPort = 8787,
+    this.desktopServerAutoRefillMinutes = 20,
+    this.useRemoteDesktopServer = false,
+    this.remoteServerUrl = '',
   });
 
   factory AppSettings.defaults() => AppSettings(
@@ -154,6 +174,11 @@ class AppSettings {
     int? lowStockThreshold,
     int? l1BatchSize,
     bool? masonryView,
+    bool? desktopServerEnabled,
+    int? desktopServerPort,
+    int? desktopServerAutoRefillMinutes,
+    bool? useRemoteDesktopServer,
+    String? remoteServerUrl,
   }) {
     return AppSettings(
       l1Model: l1Model ?? this.l1Model,
@@ -170,6 +195,12 @@ class AppSettings {
       lowStockThreshold: lowStockThreshold ?? this.lowStockThreshold,
       l1BatchSize: l1BatchSize ?? this.l1BatchSize,
       masonryView: masonryView ?? this.masonryView,
+      desktopServerEnabled: desktopServerEnabled ?? this.desktopServerEnabled,
+      desktopServerPort: desktopServerPort ?? this.desktopServerPort,
+      desktopServerAutoRefillMinutes:
+          desktopServerAutoRefillMinutes ?? this.desktopServerAutoRefillMinutes,
+      useRemoteDesktopServer: useRemoteDesktopServer ?? this.useRemoteDesktopServer,
+      remoteServerUrl: remoteServerUrl ?? this.remoteServerUrl,
     );
   }
 
@@ -188,6 +219,11 @@ class AppSettings {
         'lowStockThreshold': lowStockThreshold,
         'l1BatchSize': l1BatchSize,
         'masonryView': masonryView,
+        'desktopServerEnabled': desktopServerEnabled,
+        'desktopServerPort': desktopServerPort,
+        'desktopServerAutoRefillMinutes': desktopServerAutoRefillMinutes,
+        'useRemoteDesktopServer': useRemoteDesktopServer,
+        'remoteServerUrl': remoteServerUrl,
       };
 
   factory AppSettings.fromJson(Map<String, dynamic> json) {
@@ -222,6 +258,12 @@ class AppSettings {
       lowStockThreshold: (json['lowStockThreshold'] as num?)?.toInt() ?? 15,
       l1BatchSize: (json['l1BatchSize'] as num?)?.toInt() ?? 60,
       masonryView: json['masonryView'] as bool? ?? true,
+      desktopServerEnabled: json['desktopServerEnabled'] as bool? ?? false,
+      desktopServerPort: (json['desktopServerPort'] as num?)?.toInt() ?? 8787,
+      desktopServerAutoRefillMinutes:
+          (json['desktopServerAutoRefillMinutes'] as num?)?.toInt() ?? 20,
+      useRemoteDesktopServer: json['useRemoteDesktopServer'] as bool? ?? false,
+      remoteServerUrl: (json['remoteServerUrl'] ?? '').toString(),
     );
   }
 }

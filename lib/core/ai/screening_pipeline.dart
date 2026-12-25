@@ -4,7 +4,7 @@ import 'dart:math';
 import '../models/app_settings.dart';
 import '../models/feed_item.dart';
 import '../models/interest_profile.dart';
-import '../storage/secure_key_store.dart';
+import '../storage/key_store.dart';
 import 'llm_client.dart';
 
 /// 筛选漏斗结果统计（供 UI 展示透明反馈与降级告警）

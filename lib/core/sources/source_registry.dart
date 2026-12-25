@@ -4,7 +4,7 @@ import '../models/app_settings.dart';
 import '../models/feed_item.dart';
 import '../models/source_models.dart';
 import '../storage/app_database.dart';
-import '../storage/secure_key_store.dart';
+import '../storage/key_store.dart';
 
 /// 单个信息源后端执行函数
 typedef BackendExecutor = Future<List<RawFeedItem>> Function(

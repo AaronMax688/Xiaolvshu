@@ -1,6 +1,7 @@
 import '../models/feed_item.dart';
 import '../models/interest_profile.dart';
 import '../models/source_models.dart';
+import '../server/remote_server_client.dart';
 import '../sources/source_registry.dart';
 import '../storage/app_database.dart';
 import 'screening_pipeline.dart';
@@ -41,6 +42,7 @@ class FeedCoordinator {
   final AppDatabase database;
   final SourceFetchEngine sourceEngine;
   final ScreeningPipeline screeningPipeline;
+  final RemoteServerClient? remoteClient;
 
   bool _refillInFlight = false;
   bool get isRefillInFlight => _refillInFlight;
@@ -49,6 +51,7 @@ class FeedCoordinator {
     required this.database,
     required this.sourceEngine,
     required this.screeningPipeline,
+    this.remoteClient,
   });
 
   /// 检查未读库存：若低于设定阈值（默认 15 条）则静默触发后台补货
@@ -64,9 +67,12 @@ class FeedCoordinator {
     return refillCandidates(reason: reason);
   }
 
-  /// 执行一轮全平行信息源抓取 → 去重 → 两级 AI 筛选 → 写入本地候选池
+  /// 执行一轮补货：
+  /// - 若手机端启用了“连接本地电脑服务端”且未传 forceLocal，则优先同步电脑端候选池并按需触发电脑端补货；
+  /// - 否则直接在当前设备执行全平行信息源抓取 → 去重 → 两级 AI 筛选 → 写入本地候选池。
   Future<RefillReport> refillCandidates({
     required RefreshReason reason,
+    bool forceLocal = false,
   }) async {
     if (_refillInFlight) {
       return RefillReport(reason: reason, skippedBecauseInFlight: true);
@@ -75,6 +81,44 @@ class FeedCoordinator {
 
     try {
       final settings = await database.loadSettings();
+
+      // 模式 A：手机端已连接本地电脑服务端（离线数据落盘本地 SQLite，断连给出清晰报错）
+      if (!forceLocal &&
+          settings.useRemoteDesktopServer &&
+          settings.remoteServerUrl.trim().isNotEmpty &&
+          remoteClient != null) {
+        try {
+          final baseUrl = settings.remoteServerUrl.trim();
+          if (reason == RefreshReason.pullRefresh ||
+              reason == RefreshReason.interestChanged ||
+              reason == RefreshReason.loadMore) {
+            await remoteClient!.triggerRemoteRefill(baseUrl, reason: reason);
+          }
+          final synced = await remoteClient!.syncToLocalDatabase(
+            baseUrl: baseUrl,
+            localDb: database,
+          );
+          final stockAfter = await database.countUnreadStock();
+          return RefillReport(
+            reason: reason,
+            fetchedRawCount: synced.syncedItems,
+            newlyInsertedCount: synced.syncedItems,
+            unreadStockAfter: stockAfter,
+            warningMessage: synced.syncedItems == 0
+                ? '已连接本地电脑服务端并同步完成（暂无更多新条目）'
+                : null,
+          );
+        } catch (e) {
+          final stockAfter = await database.countUnreadStock();
+          return RefillReport(
+            reason: reason,
+            unreadStockAfter: stockAfter,
+            warningMessage: '连接本地电脑服务端失败：$e（可在「设置」关闭远程服务端以切回手机独立运行）',
+          );
+        }
+      }
+
+      // 模式 B：本机（手机单机或电脑服务端自身）直接抓取并执行两级筛选
       final profile = await database.loadInterestProfile();
 
       // 把超过 24 小时的旧缓存标记为 stale
@@ -201,14 +245,37 @@ class FeedCoordinator {
     }
   }
 
-  /// 卡片详情按需拉取正文（Dart Readability → DeepSeek Fetch 回退）并缓存
-  Future<FeedItem> loadItemFullContent(FeedItem item) async {
+  /// 卡片详情按需拉取正文（若已连电脑服务端且未强制本地，可优先委托电脑端抓取并缓存到本地）
+  Future<FeedItem> loadItemFullContent(
+    FeedItem item, {
+    bool forceLocal = false,
+  }) async {
     if (item.fullContent != null && item.fullContent!.trim().length >= 160) {
       await database.markRead(item.id);
       return item.copyWith(isRead: true);
     }
 
     final settings = await database.loadSettings();
+    if (!forceLocal &&
+        settings.useRemoteDesktopServer &&
+        settings.remoteServerUrl.trim().isNotEmpty &&
+        remoteClient != null) {
+      try {
+        final remoteItem = await remoteClient!.requestRemoteContent(
+          settings.remoteServerUrl.trim(),
+          item.id,
+        );
+        await database.updateFeedItemDetail(
+          id: item.id,
+          fullContent: remoteItem.fullContent,
+          cover: item.cover ?? remoteItem.cover,
+        );
+        return remoteItem.copyWith(isRead: true);
+      } catch (_) {
+        // 远程提取失败时回退到手机端侧本地提取
+      }
+    }
+
     final env = await sourceEngine.runAction(
       sourceId: 'web_article',
       actionName: 'read',
@@ -240,9 +307,27 @@ class FeedCoordinator {
     );
   }
 
-  /// 卡片按需执行 L2 精读并落盘缓存
-  Future<FeedItem> runItemDeepAnalysis(FeedItem item) async {
+  /// 卡片按需执行 L2 精读并落盘缓存（连接电脑服务端时可复用电脑端 API 密钥与网络）
+  Future<FeedItem> runItemDeepAnalysis(
+    FeedItem item, {
+    bool forceLocal = false,
+  }) async {
     final settings = await database.loadSettings();
+    if (!forceLocal &&
+        settings.useRemoteDesktopServer &&
+        settings.remoteServerUrl.trim().isNotEmpty &&
+        remoteClient != null) {
+      final remoteItem = await remoteClient!.requestRemoteDeepAnalysis(
+        settings.remoteServerUrl.trim(),
+        item.id,
+      );
+      await database.updateFeedItemDetail(
+        id: item.id,
+        aiDeepAnalysis: remoteItem.aiDeepAnalysis,
+      );
+      return remoteItem.copyWith(isRead: true);
+    }
+
     final profile = await database.loadInterestProfile();
     final analysis = await screeningPipeline.enrichItemDeepAnalysis(
       item: item,
@@ -256,10 +341,11 @@ class FeedCoordinator {
     return item.copyWith(aiDeepAnalysis: analysis, isRead: true);
   }
 
-  /// 端侧反馈闭环：不感兴趣 (-1) / 多看这类 (+1) 自动更新本地 USER_INTERESTS
+  /// 端侧反馈闭环：不感兴趣 (-1) / 多看这类 (+1) 自动更新本地 USER_INTERESTS（若连电脑端则同步回传）
   Future<InterestProfile> applyItemFeedback({
     required FeedItem item,
     required int feedback,
+    bool syncRemote = true,
   }) async {
     await database.setFeedback(item.id, feedback);
     final profile = await database.loadInterestProfile();
@@ -293,6 +379,21 @@ class FeedCoordinator {
       boostedKeywords: boost,
     );
     await database.saveInterestProfile(updated);
+
+    if (syncRemote && remoteClient != null) {
+      final settings = await database.loadSettings();
+      if (settings.useRemoteDesktopServer && settings.remoteServerUrl.trim().isNotEmpty) {
+        try {
+          await remoteClient!.pushItemFeedback(
+            baseUrl: settings.remoteServerUrl.trim(),
+            itemId: item.id,
+            feedback: feedback,
+          );
+        } catch (_) {
+          // 离线或电脑暂不可达时不阻断本地反馈体验
+        }
+      }
+    }
     return updated;
   }
 }

@@ -3,8 +3,6 @@ import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 
 import '../models/agent_models.dart';
 import '../models/app_settings.dart';
@@ -12,14 +10,15 @@ import '../models/feed_item.dart';
 import '../models/interest_profile.dart';
 import '../models/source_models.dart';
 
-/// 效率书本地数据库（基于 Drift + SQLite + 原生 FTS5 全文检索）
+/// 效率书本地数据库（纯 Dart：基于 Drift + SQLite + 原生 FTS5 全文检索，手机/桌面/CLI 服务端共用）
 class AppDatabase extends GeneratedDatabase {
   AppDatabase(super.executor);
 
-  /// 移动端/桌面端默认持久化数据库
-  static Future<AppDatabase> openDefault() async {
-    final dir = await getApplicationDocumentsDirectory();
-    final dbFile = File(p.join(dir.path, 'xiaolvshu_v1.sqlite'));
+  /// 打开指定路径 SQLite 数据库（手机由 AppContainer 传入文档目录，CLI 服务端传入数据目录）
+  static Future<AppDatabase> openFile(File dbFile) async {
+    if (!await dbFile.parent.exists()) {
+      await dbFile.parent.create(recursive: true);
+    }
     final db = AppDatabase(NativeDatabase(dbFile));
     await db.ensureSchema();
     return db;
@@ -336,6 +335,30 @@ class AppDatabase extends GeneratedDatabase {
       SELECT * FROM feed_items
       WHERE ${whereParts.join(' AND ')}
       ORDER BY is_read ASC, score DESC, published_at DESC
+      LIMIT ? OFFSET ?;
+      ''',
+      variables: vars,
+    ).get();
+    return rows.map(_mapFeedRow).toList();
+  }
+
+  /// 增量查询指定时间之后入库或更新的条目（供手机端从本地电脑服务端拉取同步）
+  Future<List<FeedItem>> queryFeedUpdatedSince({
+    DateTime? since,
+    int limit = 100,
+    int offset = 0,
+  }) async {
+    final where = since == null ? 'feedback >= 0' : 'feedback >= 0 AND fetched_at >= ?';
+    final vars = <Variable<Object>>[
+      if (since != null) Variable.withInt(since.millisecondsSinceEpoch),
+      Variable.withInt(limit),
+      Variable.withInt(offset),
+    ];
+    final rows = await customSelect(
+      '''
+      SELECT * FROM feed_items
+      WHERE $where
+      ORDER BY fetched_at DESC, score DESC
       LIMIT ? OFFSET ?;
       ''',
       variables: vars,
