@@ -461,5 +461,41 @@ void main() {
       expect(updatedOnServer?.feedback, equals(-1));
       expect(updatedProfileOnServer.negativeKeywords, contains('端侧AI'));
     });
+
+    test('手机端默认独立运行隔离性：关闭远程开关时绝不访问服务端，完全走端侧逻辑', () async {
+      final db = await AppDatabase.inMemory();
+      final container = await AppContainer.bootstrap(
+        database: db,
+        keyStore: InMemoryKeyStore(),
+        autoStartDesktopServer: false,
+      );
+      addTearDown(container.dispose);
+
+      // 默认配置下：宿主机与远程客户端开关均为 false
+      final defaults = AppSettings.defaults();
+      expect(defaults.desktopServerEnabled, isFalse);
+      expect(defaults.useRemoteDesktopServer, isFalse);
+      expect(container.localCompanionServer.isRunning, isFalse);
+
+      // 即使填入了不可达的假服务端地址，只要开关为关闭，就必须 100% 走手机端侧逻辑
+      final fakeLocalSource = _FakeFallbackSource(
+        InfoError(code: InfoErrorCode.upstreamBroken, message: 'primary fail', hint: 'fallback'),
+      );
+      container.sourceEngine.register(fakeLocalSource);
+      await db.saveSettings(
+        defaults.copyWith(
+          useRemoteDesktopServer: false,
+          remoteServerUrl: 'http://192.0.2.1:9999', // 故意不可达地址
+          enabledSourceIds: {fakeLocalSource.id},
+        ),
+      );
+
+      final report = await container.feedCoordinator.refillCandidates(
+        reason: RefreshReason.pullRefresh,
+      );
+      expect(report.newlyInsertedCount, equals(1));
+      expect(fakeLocalSource.fallbackCalls, equals(1));
+      expect(await db.countUnreadStock(), equals(1));
+    });
   });
 }

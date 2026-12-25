@@ -4,6 +4,7 @@ import '../models/source_models.dart';
 import '../server/remote_server_client.dart';
 import '../sources/source_registry.dart';
 import '../storage/app_database.dart';
+import '../storage/key_store.dart';
 import 'screening_pipeline.dart';
 
 /// 一次后台补货/刷新的完整诊断报告
@@ -307,7 +308,7 @@ class FeedCoordinator {
     );
   }
 
-  /// 卡片按需执行 L2 精读并落盘缓存（连接电脑服务端时可复用电脑端 API 密钥与网络）
+  /// 卡片按需执行 L2 精读并落盘缓存（连接电脑服务端时优先复用电脑端；电脑离线时若手机有本地 Key 自动平滑降级本地精读）
   Future<FeedItem> runItemDeepAnalysis(
     FeedItem item, {
     bool forceLocal = false,
@@ -317,15 +318,25 @@ class FeedCoordinator {
         settings.useRemoteDesktopServer &&
         settings.remoteServerUrl.trim().isNotEmpty &&
         remoteClient != null) {
-      final remoteItem = await remoteClient!.requestRemoteDeepAnalysis(
-        settings.remoteServerUrl.trim(),
-        item.id,
-      );
-      await database.updateFeedItemDetail(
-        id: item.id,
-        aiDeepAnalysis: remoteItem.aiDeepAnalysis,
-      );
-      return remoteItem.copyWith(isRead: true);
+      try {
+        final remoteItem = await remoteClient!.requestRemoteDeepAnalysis(
+          settings.remoteServerUrl.trim(),
+          item.id,
+        );
+        await database.updateFeedItemDetail(
+          id: item.id,
+          aiDeepAnalysis: remoteItem.aiDeepAnalysis,
+        );
+        return remoteItem.copyWith(isRead: true);
+      } catch (_) {
+        // 若手机本地也配置了模型 Key，电脑离线时自动降级本地精读，不阻断手机独立体验
+        final hasLocalKey =
+            (await screeningPipeline.keyStore.readModelKey(SecretKeyNames.l2ApiKey))?.isNotEmpty ==
+                true;
+        if (!hasLocalKey) {
+          rethrow;
+        }
+      }
     }
 
     final profile = await database.loadInterestProfile();
