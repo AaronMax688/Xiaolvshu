@@ -1,40 +1,127 @@
-# Xiaolvshu 📗（效率书）—— Personal information terminals in the Agent era
+# Xiaolvshu 📗 效率书
 
-Xiaolvshu（效率书）is a local-first, serverless mobile Personal Agent built with **Flutter + Dart + Drift (SQLite + FTS5)**. Powered solely by the user's phone and their own API keys, it retrieves information across parallel sources around custom points of interest, filters and deduplicates it through a two-stage AI funnel, and presents it in a smooth waterfall-style information feed.
+**Agent 时代的端侧个人信息终端 · Personal Information Terminal in the Agent Era**
 
-## Highlights (v0.1 MVP)
+> **Xiaolvshu（效率书）** 是一款面向移动端的 **无服务端、本地优先（Local-First）Personal Agent**，基于 **Flutter + Dart + Drift（SQLite + 原生 FTS5）** 构建。仅依靠用户的手机与自备 API Key，即可围绕自定义关注点并行检索全网信息，通过两级 AI 漏斗低成本筛选与事件去重，并以丝滑的类小红书双列瀑布流呈现。
+>
+> *Xiaolvshu is a serverless, local-first mobile Personal Agent built with Flutter, Dart, and Drift (SQLite + FTS5). Powered solely by your phone and your own API keys, it aggregates parallel web sources around your interests, screens and deduplicates them via a two-stage AI funnel, and delivers a smooth waterfall information feed.*
 
-- **Zero-server, privacy-first**: All API keys are encrypted in system Keychain / Android Keystore (`flutter_secure_storage`); all feeds, profiles, and conversation history stay in local SQLite.
-- **Parallel information sources**: Built-in declarative adapters for **DeepSeek Search & Fetch API** (`/v1/tools/search`, `/v1/tools/fetch`), **Bocha**, **Tavily**, **Exa**, **SearXNG**, **RSS / Atom**, **RSSHub** (with built-in route templates + custom instance URL), **GitHub**, **Hacker News** (Algolia → Firebase fallback), **V2EX**, and local **Dart Readability/Defuddle** article extraction with cloud fallback.
-- **Two-stage AI screening funnel (Producer–Consumer decoupled)**:
-  - **L1 batch screening**: Interest-hash tag caching + batch title scoring (with JSON auto-repair and local heuristic fallback when no API key is set).
-  - **L2 event deduplication & Balanced Digest**: Event-level merge with multi-source evidence links + per-tag quota balancing; on-demand deep reading with optional DeepSeek native web tools (`deepseek_web_search`, `deepseek_read_url`).
-- **Smooth waterfall feed + SQLite FTS5**: Masonry/single-column toggle, aspect-ratio cover placeholders, 4-state footer & anti-reentry locks, automatic background refill when unread stock drops below threshold, and local FTS5 full-text search.
-- **Dual-mode foreground/background scheduling**:
-  - Foreground incremental refill + network-recovery (`netRecover`) auto-retry;
-  - Android: `WorkManager` periodic sync (default) + optional **Strong Foreground Service** mode;
-  - iOS: `BGAppRefreshTask` / `BGProcessingTask` + instant foreground resume catch-up.
-- **Curator Agent feedback loop**: Like/dislike/bookmark actions and natural-language chat directly update local `USER_INTERESTS` and filtering weights.
+---
 
-## Documentation
+## 核心特性（v0.1 MVP 已实现）
 
-- [CODESTRUCTURE.md](./CODESTRUCTURE.md) — detailed repository layout, database schema, interfaces, and conventions
-- [docs/ARCHITECTURE_SPEC.md](./docs/ARCHITECTURE_SPEC.md) — v0.1 architecture and two-stage AI screening specification
+* **零服务端、隐私优先**：无需部署任何后端服务器。所有 API Key 均通过系统 Keychain / Android Keystore（`flutter_secure_storage`）加密托管；全部资讯池、兴趣画像与对话历史仅保存在手机本地 SQLite 数据库中。
+* **声明式平行信息源内核**：参考多源调度协议设计，支持参数前置校验、单源 2 / 全局 4 并发槽、429 平台级冷却短路（3600s）、后端短暂停用 TTL 与版本指纹失效、有序后端回退以及 `FINAL_CODES` 止损；支持一键「信息源体检」。
+* **两级 AI 筛选漏斗（生产-消费解耦）**：
+  * **消费侧**：瀑布流直接从本地 SQLite 候选池毫秒级分页读取，不阻塞滑动；当未读库存低于阈值（默认 `< 15` 条）时静默触发后台补货。
+  * **L1 低成本批量粗筛**：对关注点文本做 MD5 哈希缓存（兴趣未变 0 Token），按批打包标题评分（JSON 异常自动修复重试；未填 Key 时自动降级为本地关键词与新鲜度规则筛选并清晰提示）。
+  * **L2 精排与按需精读**：语义事件级去重（合并同事件多源证据链 `evidenceUrls`）+ Balanced Digest 分类配额均衡（防单一热点刷屏）；仅在点击展开卡片时按需提取正文并生成 L2 深度精读。
+* **类小红书双列瀑布流 + SQLite FTS5 全文检索**：
+  * 支持双列瀑布流 / 单列阅读视图一键切换；
+  * 封面图预置宽高比防跳动、加载更多四态状态机与在途锁、弱网旧缓存视觉弱化；
+  * 内置端侧 SQLite FTS5 全文搜索（支持中英文检索与 LIKE 降级兜底）。
+* **前后台双态调度**：
+  * **前台**：启动增量补齐、网络恢复（`netRecover`）自动重试；
+  * **Android 后台**：默认省电 `WorkManager` 周期拉取，并支持用户在设置中手动开启 **Android 强后台模式**（前台服务常驻通知 + 电池优化白名单引导）；
+  * **iOS 后台**：配置 `BGAppRefreshTask` / `BGProcessingTask` 系统调度，配合切回前台秒级补齐（遵循 iOS 客观系统边界）。
+* **隐身式 Personal Agent 策展闭环**：
+  * 卡片「多看这类 / 不感兴趣 / 收藏」以及自然语言对话（策展助手 / 卡片内联追问）均会直接更新本地 `USER_INTERESTS` 画像、屏蔽词与信息源权重；
+  * 支持 DeepSeek 原生服务端联网工具（`deepseek_web_search` / `deepseek_read_url`）与 5 个端侧工具，配合会话摘要检查点控制上下文预算。
 
-## Quick Start
+---
 
-```bash
-# 1. Fetch dependencies
+## 已内置平行信息源
+
+所有检索与开放源在获取层**平行并列**，单源异常互不影响：
+
+| 信息源 | ID | 能力与回退策略 | 鉴权要求 |
+|---|---|---|---|
+| **DeepSeek 联网检索** | `deepseek_search` | 官方 `POST /v1/tools/search` 全网检索与 `/v1/tools/fetch` 正文抓取 | DeepSeek API Key |
+| **博查中文搜索** | `bocha_search` | 国内中文 Web Search REST API | 博查 API Key（可选） |
+| **Tavily 搜索** | `tavily_search` | 面向 Agent 的高精度检索 API | Tavily API Key（可选） |
+| **Exa 语义搜索** | `exa_search` | 神经语义检索技术与英文资讯 | Exa API Key（可选） |
+| **SearXNG 聚合搜索** | `searxng_search` | 连接用户自建或公共 SearXNG JSON 实例 | 实例域名（可选） |
+| **RSS / Atom 订阅** | `rss` | 原生解析 RSS 2.0 与 Atom XML | 无需 Key |
+| **RSSHub 模板订阅** | `rsshub` | 内置 B站 / 知乎 / 微博 / 少数派 / 36氪 / 掘金 / GitHub Trending 路由模板 | 填入公共/自建实例域名 |
+| **Hacker News** | `hackernews` | 首选 Algolia API → 自动回退 Firebase 官方 API | 无需 Key |
+| **GitHub 开源项目** | `github` | 检索近期活跃高星开源仓库 | 无需 Key（可选 PAT 提额） |
+| **V2EX 热门** | `v2ex` | 公开热门主题 JSON API | 无需 Key |
+| **网页正文提取** | `web_article` | 首选 Dart 原生 Readability/Defuddle 提取（含登录墙/空壳检测）→ 回退 DeepSeek Fetch | 无需 Key（回退用 DeepSeek Key） |
+
+---
+
+## 系统数据流
+
+```text
+[前台增量 / 网络恢复 / Android WorkManager & 可选前台服务 / iOS BGTask / 未读池 < 15]
+                                      │
+                                      ▼
+       声明式平行信息源引擎（并发槽 · 冷却短路 · 有序回退 · FINAL_CODES 止损）
+                                      │
+                                      ▼
+           跨源 URL 规范化去重 & 本地查重（0 Token）→ L1 批量粗筛
+                                      │
+                                      ▼
+         L2 语义事件去重（证据链合并）+ Balanced Digest 配额均衡 → 本地 SQLite 池
+                                      │
+                                      ▼
+        双列瀑布流毫秒级分页消费 ←── 卡片反馈 / 自然语言助手 ──→ 更新本地 USER_INTERESTS
+```
+
+---
+
+## 快速开始
+
+### 1. 环境准备
+
+* Flutter `>= 3.30` / Dart `>= 3.10`（本仓库已在 Flutter `3.50.3` / Dart `3.14.3` 验证通过）
+* 国内开发建议配置 Flutter 官方镜像环境变量以加速依赖拉取：
+  ```powershell
+  $env:PUB_HOSTED_URL = "https://pub.flutter-io.cn"
+  $env:FLUTTER_STORAGE_BASE_URL = "https://mirror.sjtu.edu.cn/flutter"
+  ```
+* Android 构建文件已内置阿里云 Maven 镜像优先配置。
+
+### 2. 安装依赖、测试与运行
+
+```powershell
+# 拉取依赖
 flutter pub get
 
-# 2. Run static analysis and tests
+# 静态检查与自动化测试（10 项核心单元与组件测试）
 flutter analyze
 flutter test
 
-# 3. Run on a connected device or desktop
+# 在已连接的 Android / iOS 设备或 Windows 桌面运行
 flutter run
+# 或指定 Windows 桌面快速预览
+flutter run -d windows
 ```
 
-## License
+### 3. 首次使用建议
 
-This project is licensed under the **Business Source License 1.1 (BSL 1.1)** — see [LICENSE](./LICENSE) for details.
+1. 打开右下角 **「设置」**，填入你的 **DeepSeek API Key**（单个 Key 即可直接跑通“联网搜索 + 网页抓取回退 + L1/L2 筛选精读 + 追问对话”全链路），也可按需配置 L1/L2 双模型或其他平行搜索 Key。
+2. 打开 **「信息源」**，启用需要的平行信息源与内置 RSSHub 模板，点击「连接测试」确认连通性。
+3. 回到 **「发现」** 下拉刷新，即可在双列瀑布流中浏览筛选后的内容，并通过 **「助手」** 用自然语言随时调整关注点与屏蔽规则。
+
+---
+
+## 项目文档
+
+* [CODESTRUCTURE.md](./CODESTRUCTURE.md) — 完整代码目录、SQLite/FTS5 表结构、核心类接口与二次开发约定
+* [docs/ARCHITECTURE_SPEC.md](./docs/ARCHITECTURE_SPEC.md) — v0.1 端侧架构与两级 AI 筛选漏斗协议规格
+
+---
+
+## 后续路线图（v0.2+）
+
+* 集成 `sqlite-vec` 端侧向量扩展（搭配可选 Embedding API / 端侧轻量模型），与 FTS5 组成混合检索和本地个性化重排
+* 停留 1~2 秒正文/大图预取与后 1 屏预加载、首次无网骨架占位首屏
+* 充电/闲时增量关注点整理（游标机制）与“有事才打扰”本地推送门禁
+* 系统分享菜单一键投喂（“分享到效率书”）
+
+---
+
+## 许可证（License）
+
+本项目采用 **Business Source License 1.1 (BSL 1.1)** 许可协议（将于 2030 年 12 月 17 日转换为 Apache License 2.0）。个人非商业用途及组织内部自用免费，对外提供托管服务或商业嵌入式分发需获取商业授权。详见 [LICENSE](./LICENSE)。
