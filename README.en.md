@@ -87,6 +87,10 @@ All search APIs and open feeds operate **in parallel**; a failure in one source 
 
 ### 2. Install, Test & Run
 
+**Windows One-Click Launch**: Double-click [启动效率书.bat](./启动效率书.bat) for an interactive launch menu (Desktop App / Local Companion Server / Connected Mobile Device / Tests), or double-click [启动本地电脑服务端.bat](./启动本地电脑服务端.bat) to start the headless 24/7 desktop server directly.
+
+Via CLI:
+
 ```powershell
 # Install dependencies
 flutter pub get

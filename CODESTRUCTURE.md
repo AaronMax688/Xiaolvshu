@@ -10,6 +10,8 @@
 
 ```text
 main/
+├── 启动效率书.bat                                  # Windows 一键启动交互菜单（桌面端/服务端/手机/测试，自动配镜像）
+├── 启动本地电脑服务端.bat                           # Windows 极简一键启动本地电脑 7×24 服务端（可设开机自启）
 ├── bin/
 │   └── xiaolvshu_server.dart                       # 独立纯 Dart 无界面本地电脑服务端 CLI 入口
 ├── docs/

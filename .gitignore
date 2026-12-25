@@ -3,8 +3,9 @@
 服务端功能.md
 AGENTS.md
 
-# 本地工具工作目录
+# 本地工具工作目录与本地电脑服务端私有数据（含本地 SQLite 与密钥，严禁入库）
 .workbuddy/
+.xiaolvshu_server/
 
 # Flutter / Dart / IDE 构建与临时产物
 .DS_Store
