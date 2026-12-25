@@ -1,17 +1,17 @@
 # Xiaolvshu 📗 效率书
 
-**Agent 时代的端侧个人信息终端 · Personal Information Terminal in the Agent Era**
+**简体中文** | [English](./README.en.md)
 
-> **Xiaolvshu（效率书）** 是一款面向移动端的 **无服务端、本地优先（Local-First）Personal Agent**，基于 **Flutter + Dart + Drift（SQLite + 原生 FTS5）** 构建。仅依靠用户的手机与自备 API Key，即可围绕自定义关注点并行检索全网信息，通过两级 AI 漏斗低成本筛选与事件去重，并以丝滑的类小红书双列瀑布流呈现。
->
-> *Xiaolvshu is a serverless, local-first mobile Personal Agent built with Flutter, Dart, and Drift (SQLite + FTS5). Powered solely by your phone and your own API keys, it aggregates parallel web sources around your interests, screens and deduplicates them via a two-stage AI funnel, and delivers a smooth waterfall information feed.*
+**Agent 时代的端侧个人信息终端**
+
+> **效率书（Xiaolvshu）** 是一款面向移动端的 **无服务端、本地优先（Local-First）Personal Agent**，基于 **Flutter + Dart + Drift（SQLite + 原生 FTS5）** 构建。仅依靠用户的手机与自备 API Key，即可围绕自定义关注点并行检索全网信息，通过两级 AI 漏斗低成本筛选与事件去重，并以丝滑的类小红书双列瀑布流呈现。
 
 ---
 
 ## 核心特性（v0.1 MVP 已实现）
 
 * **零服务端、隐私优先**：无需部署任何后端服务器。所有 API Key 均通过系统 Keychain / Android Keystore（`flutter_secure_storage`）加密托管；全部资讯池、兴趣画像与对话历史仅保存在手机本地 SQLite 数据库中。
-* **声明式平行信息源内核**：参考多源调度协议设计，支持参数前置校验、单源 2 / 全局 4 并发槽、429 平台级冷却短路（3600s）、后端短暂停用 TTL 与版本指纹失效、有序后端回退以及 `FINAL_CODES` 止损；支持一键「信息源体检」。
+* **声明式平行信息源内核**：支持参数前置校验、单源 2 / 全局 4 并发槽、429 平台级冷却短路（3600s）、后端短暂停用 TTL 与版本指纹失效、有序后端回退以及 `FINAL_CODES` 止损；内置一键「信息源体检」。
 * **两级 AI 筛选漏斗（生产-消费解耦）**：
   * **消费侧**：瀑布流直接从本地 SQLite 候选池毫秒级分页读取，不阻塞滑动；当未读库存低于阈值（默认 `< 15` 条）时静默触发后台补货。
   * **L1 低成本批量粗筛**：对关注点文本做 MD5 哈希缓存（兴趣未变 0 Token），按批打包标题评分（JSON 异常自动修复重试；未填 Key 时自动降级为本地关键词与新鲜度规则筛选并清晰提示）。
@@ -122,6 +122,6 @@ flutter run -d windows
 
 ---
 
-## 许可证（License）
+## 许可证
 
 本项目采用 **Business Source License 1.1 (BSL 1.1)** 许可协议（将于 2030 年 12 月 17 日转换为 Apache License 2.0）。个人非商业用途及组织内部自用免费，对外提供托管服务或商业嵌入式分发需获取商业授权。详见 [LICENSE](./LICENSE)。
