@@ -1,0 +1,46 @@
+name: xiaolvshu
+description: "效率书（Xiaolvshu）—— Agent 时代的端侧个人信息终端"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+
+  # 本地数据库（Drift + SQLite + 原生 FTS5 全文检索）
+  drift: ^2.26.0
+  sqlite3: ^2.7.5
+  sqlite3_flutter_libs: ^0.5.32
+  path_provider: ^2.1.5
+  path: ^1.9.1
+
+  # 网络、解析与哈希
+  dio: ^5.8.0+1
+  html: ^0.15.5
+  xml: ^6.5.0
+  crypto: ^3.0.6
+
+  # 安全存储、网络恢复监测与外部链接
+  flutter_secure_storage: ^9.2.4
+  connectivity_plus: ^6.1.3
+  url_launcher: ^6.3.1
+
+  # 双列瀑布流 UI
+  flutter_staggered_grid_view: ^0.7.0
+
+  # 前后台双态调度（Android WorkManager + 可选前台服务 / iOS BGTask）
+  workmanager: ^0.9.0+3
+  flutter_foreground_task: ^8.17.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
